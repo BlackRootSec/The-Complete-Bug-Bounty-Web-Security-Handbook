@@ -114,7 +114,7 @@
 | 15 | Drafting | | | | | | | | | | |
 | 16 | Drafting | | | | | | | | | | |
 | 17 | Drafting | | | | | | | | | | |
-| 18 | Pending | | | | | | | | | | |
+| 18 | Drafting | | | | | | | | | | |
 | 19 | Pending | | | | | | | | | | |
 | 20 | Pending | | | | | | | | | | |
 | 21 | Pending | | | | | | | | | | |

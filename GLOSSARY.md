@@ -12,6 +12,10 @@
 
 **Access control** — The mechanism by which a system grants or denies requests to access resources based on identity and permissions. Introduced: Chapter 19.
 
+**Asset Inventory** — A catalog of all systems, applications, and services within an organization's attack surface; forms the basis for scope definition in bug bounty programs. Introduced: Chapter 17.
+
+**Attack Surface Mapping** — The process of enumerating and documenting all entry points, endpoints, and exposed services of a target to understand its scope and risk profile. Introduced: Chapter 17.
+
 **Account lockout** — A defensive control that disables an account after a configured number of failed authentication attempts. Introduced: Chapter 24.
 
 **ACK** — Acknowledgment flag in TCP, used to confirm receipt of data. Introduced: Chapter 4.
@@ -25,6 +29,8 @@
 **Application tier** — The server-side layer of a three-tier architecture that runs application code and business logic, mediating between the presentation tier (client) and the data tier (database). Introduced: Chapter 7.
 
 **Attack surface** — The sum of all points where an application can receive input from untrusted sources. Introduced: Chapter 18.
+
+**Attack Surface Mapping** — The process of enumerating and documenting all entry points, endpoints, and exposed services of a target to understand its scope and risk profile. Introduced: Chapter 17, expanded in Chapter 18.
 
 **Attribute** — A name-value pair attached to an HTML element that provides additional information or configuration (e.g., `href`, `src`, `class`). Introduced: Chapter 6.
 
@@ -43,6 +49,8 @@
 **Binfmt_misc** — A Linux kernel feature that registers binary format handlers, enabling WSL2 to execute Windows executables (.exe) directly from Linux via WSL_INTEROP. Introduced: Chapter 12.
 
 **Blackboxing / Ignore List** — Debugger setting to skip stepping through specified scripts (libraries, frameworks) while preserving their execution. Introduced: Chapter 15.
+
+**Bug Bounty Scope** — The explicitly defined set of assets, vulnerability types, and testing techniques authorized for a bug bounty program; testing outside scope voids safe harbor. Introduced: Chapter 17.
 
 **Bridged Networking** — A VM/WSL networking mode where the virtual interface connects directly to the physical network, receiving its own IP address from the LAN DHCP server. Introduced: Chapter 12, Chapter 13.
 
@@ -82,6 +90,8 @@
 
 **Controlled Folder Access** — A Windows Defender feature that protects designated folders from unauthorized modification by untrusted applications, mitigating ransomware and malicious writes. Introduced: Chapter 12.
 
+**Coverage Gain** — The incremental increase in attack surface coverage achieved by a specific enumeration step or technique; used in prioritization scoring. Introduced: Chapter 18.
+
 **CIA Triad** — Confidentiality, Integrity, Availability: the three core goals of information security. Introduced: Chapter 1.
 
 **Clickjacking** — A UI redress attack where a victim is tricked into clicking on a concealed element, typically via an iframe. Introduced: Chapter 37.
@@ -120,6 +130,10 @@
 
 **Disclosure Timeline** — The agreed schedule between researcher and vendor for coordinated public disclosure after a fix is deployed. Introduced: Chapter 16.
 
+**Exclusion** — An explicitly out-of-scope asset, vulnerability class, or technique defined in a program's rules of engagement; testing exclusions voids safe harbor protections. Introduced: Chapter 17.
+
+**Explicit Scope** — Scope defined by an enumerated list of in-scope assets (domains, IPs, APIs, mobile apps) with no ambiguity; preferred over implicit scope for clarity and safe harbor assurance. Introduced: Chapter 17.
+
 **DNS** — Domain Name System, which resolves hostnames to IP addresses. Introduced: Chapter 4.
 
 **Document root** — The directory from which a web server serves files (e.g., /var/www/html on Apache, C:\inetpub\wwwroot on IIS). Introduced: Chapter 7.
@@ -151,6 +165,8 @@
 **Entity** — In XML, a named piece of content; external entities can reference local files or remote resources (basis of XXE). Introduced: Chapter 34.
 
 **Event loop** — JavaScript's concurrency mechanism that processes the call stack, task queue, and microtasks in order, enabling non-blocking I/O in a single-threaded runtime. Introduced: Chapter 6.
+
+**Entry Point** — A location in an application where untrusted input can enter the system (e.g., URL parameters, headers, cookies, file uploads, WebSocket messages). Introduced: Chapter 18. See also: Attack surface, Source (Client-Side).
 
 **Execution Policy** — A safety rule in PowerShell that determines which scripts can run (Restricted, AllSigned, RemoteSigned, Unrestricted, Bypass); not a security boundary. Introduced: Chapter 11.
 
@@ -218,6 +234,8 @@
 
 **Image** — A read-only, content-addressed filesystem template (identified by SHA-256 digest) built from layered Dockerfile instructions; serves as the blueprint for containers. Introduced: Chapter 14. See also: Layer, Dockerfile, Registry, Container.
 
+**Implicit Scope** — Scope inferred from general program descriptions or asset categories without explicit enumeration; riskier than explicit scope because boundaries are ambiguous and may lead to unintentional out-of-scope testing. Introduced: Chapter 17.
+
 **Input validation** — The process of checking that user-supplied data meets expected criteria (type, length, format) before processing. Introduced: Chapter 63.
 
 **Internal Networking** — A VM network isolation mode where virtual machines communicate only with each other on a completely isolated virtual network, with no access to the host, physical network, or internet. Introduced: Chapter 13.
@@ -257,6 +275,8 @@
 ## L
 
 **Layer** — A read-only filesystem diff created by a Dockerfile instruction; layers stack via union filesystem (overlay2) to form an image, with a final writable container layer added at runtime. Introduced: Chapter 14. See also: Image, Union File System, Dockerfile.
+
+**Layered Enumeration** — A structured attack surface discovery methodology progressing through passive reconnaissance, active crawling, parameter discovery, and deep analysis layers to maximize coverage while minimizing noise. Introduced: Chapter 18.
 
 **Least privilege** — The principle that users and processes should have only the minimum permissions necessary to perform their tasks. Introduced: Chapter 19.
 
@@ -326,6 +346,8 @@
 
 ## P
 
+**Parameter Discovery** — The process of identifying all input parameters accepted by an endpoint, including query strings, body fields, headers, and cookies; a core layer in layered enumeration. Introduced: Chapter 18.
+
 **Parameterized query** — A database query where user data is supplied as parameters rather than concatenated into the SQL string, preventing SQL injection. Introduced: Chapter 27.
 
 **Payload** — The data portion of a transmitted message, or in security contexts, the code executed by an exploit. *No weaponized payloads are provided in this book.* Introduced: Chapter 27.
@@ -359,6 +381,8 @@
 **Database** — An organized collection of structured data stored and accessed electronically, managed by a database management system (DBMS) such as MySQL, PostgreSQL, or SQLite. Introduced: Chapter 7.
 
 **Rate limiting** — A defensive control that restricts the number of requests a client can make within a time window. Introduced: Chapter 40.
+
+**Rate Limit (RoE)** — A program-defined constraint on request frequency (e.g., requests per second, concurrent connections) to prevent service degradation; exceeding rate limits violates rules of engagement. Introduced: Chapter 17.
 
 **Reconnaissance** — The phase of security research where information about a target is gathered. In this book, limited to authorized lab environments. Introduced: Chapter 16.
 
@@ -422,7 +446,11 @@
 
 **Session** — Server-side state associated with a user after authentication, typically identified by a session token. Introduced: Chapter 25.
 
+**Source (Client-Side)** — In taint analysis, a JavaScript API or DOM property that provides attacker-controllable input (e.g., `location.search`, `document.referrer`, `postMessage` data). Introduced: Chapter 18. See also: Sink (Client-Side), Taint Analysis.
+
 **Source Map** — JSON file mapping minified/transpiled code positions to original source positions (line, column, name). Enables debugging original TypeScript/ES6 in production. Introduced: Chapter 15.
+
+**Sink (Client-Side)** — In taint analysis, a JavaScript API or DOM property that executes or renders data in a security-sensitive context (e.g., `innerHTML`, `eval()`, `document.write`, `location.href`). Introduced: Chapter 18. See also: Source (Client-Side), Taint Analysis.
 
 **SQL** — Structured Query Language, used to manage and query relational databases. Introduced: Chapter 27.
 
@@ -446,6 +474,10 @@
 
 **Subdomain** — A domain that is part of a larger domain (e.g., app.example.com is a subdomain of example.com). Introduced: Chapter 17.
 
+**Scope Creep** — The gradual expansion of testing beyond authorized boundaries, often unintentional; mitigated by explicit scope definitions, asset inventories, and regular RoE review. Introduced: Chapter 17.
+
+**Scope Interpretation** — The process of determining whether a specific asset, endpoint, or technique falls within or outside a program's defined scope; requires analyzing wildcards, CIDR ranges, exclusions, and program communications. Introduced: Chapter 17.
+
 **SUID** — Set User ID, a special permission that allows a user to execute a binary with the permissions of the file owner. Introduced: Chapter 9.
 
 **Swag** — Non-monetary rewards (t-shirts, stickers, hardware) offered by some programs. Introduced: Chapter 16.
@@ -455,6 +487,8 @@
 **Symmetric encryption** — Encryption using the same key for both encryption and decryption. Introduced: Chapter 42.
 
 ## T
+
+**Taint Analysis** — A static or dynamic analysis technique that tracks the flow of untrusted data from sources through transformations to sinks, identifying potential vulnerability paths. Introduced: Chapter 18. See also: Source (Client-Side), Sink (Client-Side).
 
 **TLS** — Transport Layer Security, the protocol providing encrypted communication over a network (successor to SSL). Introduced: Chapter 4.
 
@@ -469,6 +503,8 @@
 ---
 
 ## U
+
+**Unified Attack Surface Catalog** — A consolidated inventory of all discovered entry points, endpoints, parameters, and trust boundaries across an application, enabling systematic coverage assessment and prioritized testing. Introduced: Chapter 18.
 
 **UAC (User Account Control)** — A security component that prevents unauthorized changes to the OS by prompting for permission before allowing administrative actions. Introduced: Chapter 10.
 
@@ -499,6 +535,8 @@
 **Web application** — An application accessed via a web browser over a network, typically HTTP/HTTPS. Introduced: Chapter 1.
 
 **Web server** — Software that stores, processes, and delivers web pages to clients over HTTP/HTTPS (e.g., Apache, Nginx, IIS). Introduced: Chapter 7.
+
+**Wildcard Scope** — A scope definition using wildcard notation (e.g., *.example.com) to include all subdomains of a domain; requires careful interpretation to avoid unintended in-scope assets. Introduced: Chapter 17.
 
 **WebGoat** — An intentionally vulnerable web application maintained by OWASP for educational purposes. Introduced: Chapter 40 (lab context).
 

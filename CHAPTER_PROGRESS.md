@@ -26,8 +26,8 @@
 | 14 | Docker and Container Fundamentals | II | Drafting | 2 | 14 | | Draft written; figures: 14.1 (Docker Architecture), 14.2 (Container vs. VM) |
 | 15 | Browser Developer Tools and Web Debugging | II | Drafting | 2 | 13 | | Draft written; figures: 15.1 (DevTools Architecture), 15.2 (Security Research Workflow) |
 | 16 | Understanding Bug Bounty Programs | III | Drafting | 2 | 15 | | Draft written; figures: 16.1 (Bug Bounty Ecosystem Architecture), 16.2 (Researcher Journey) |
-| 17 | Scope, Rules of Engagement and Exclusions | III | Not Started | 0 | 0 | | |
-| 18 | Understanding Application Attack Surfaces | III | Not Started | 0 | 0 | | |
+| 17 | Scope, Rules of Engagement and Exclusions | III | Drafting | 2 | 12 | | Draft written; figures: 17.1 (Scope Interpretation Decision Tree), 17.2 (RoE Compliance Checklist) |
+| 18 | Understanding Application Attack Surfaces | III | Drafting | 2 | 10 | | Draft written; figures: 18.1 (Attack Surface Mapping Architecture), 18.2 (Layered Enumeration Flow) |
 | 19 | User Roles, Permissions and Trust Boundaries | III | Not Started | 0 | 0 | | |
 | 20 | Understanding HTTP Requests and Responses | III | Not Started | 0 | 0 | | |
 | 21 | Research Notes, Evidence and Reproducibility | III | Not Started | 0 | 0 | | |
@@ -89,8 +89,8 @@
 ## Summary Counts
 
 - Total chapters: 73 (70 chapters + 3 final projects)
-- Not Started: 58
-- Drafting: 15
+- Not Started: 56
+- Drafting: 17
 - Technical Verification: 0
 - Editorial Review: 0
 - Complete: 0
