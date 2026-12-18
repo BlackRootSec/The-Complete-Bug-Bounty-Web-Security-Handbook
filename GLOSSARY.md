@@ -38,6 +38,8 @@
 
 **Authorization** — The process of determining what an authenticated entity is permitted to do. Introduced: Chapter 19.
 
+**Authorization Triangle** — The three vertices of an authorization decision: subject (active entity), object (resource), and action (operation). A decision of allow or deny requires evaluation of all three vertices against the active policy model. Introduced: Chapter 19.
+
 **Auto-escaping** — A template engine feature that automatically encodes output for its context (HTML, JavaScript, etc.) to prevent injection. Introduced: Chapter 28.
 
 ---
