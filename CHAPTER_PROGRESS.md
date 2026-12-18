@@ -29,7 +29,7 @@
 | 17 | Scope, Rules of Engagement and Exclusions | III | Drafting | 2 | 12 | | Draft written; figures: 17.1 (Scope Interpretation Decision Tree), 17.2 (RoE Compliance Checklist) |
 | 18 | Understanding Application Attack Surfaces | III | Drafting | 2 | 10 | | Draft written; figures: 18.1 (Attack Surface Mapping Architecture), 18.2 (Layered Enumeration Flow) |
 | 19 | User Roles, Permissions and Trust Boundaries | III | Drafting | 2 | 6 | | Draft written; figures: 19.1 (RBAC Decision Flow), 19.2 (ABAC Decision Flow) |
-| 20 | Understanding HTTP Requests and Responses | III | Not Started | 0 | 0 | | |
+| 20 | Understanding HTTP Requests and Responses | III | Drafting | 2 | 17 | | Draft written; figures: 20.1 (HTTP Request Anatomy), 20.2 (HTTP Response Anatomy); glossary: obs-fold, Content-Length, Chunked encoding, Header field, Hop-by-hop header, Host header, HTTP message framing, HTTP request smuggling, HTTP response splitting, Message body, Message framing, Method (HTTP), Reason-phrase, Request-line, Request-target, Status-line, Transfer-Encoding |
 | 21 | Research Notes, Evidence and Reproducibility | III | Not Started | 0 | 0 | | |
 | 22 | Security Misconfiguration | IV | Not Started | 0 | 0 | | |
 | 23 | Information Disclosure | IV | Not Started | 0 | 0 | | |

@@ -61,8 +61,8 @@
 | 17.2 | 17 | flowchart | RoE Compliance Checklist Decision Flow | Target → Explicit Match → Wildcard/CIDR → Exclusion Check → Rate Limit → Technique Allowed → Data Handling → Attribution → Testing Window → Log Decision → Test → Evidence → Report → Attest | Original |
 | 18.1 | 18 | flowchart | Application Attack Surface | HTTP params → Headers → Cookies → File uploads → APIs → Webhooks | Original |
 | 19.1 | 19 | flowchart | Trust Boundaries | Browser → WAF → App Server → Database → Third-party API | Original |
-| 20.1 | 20 | flowchart | HTTP Request Anatomy | Request line → Headers → Blank line → Body | RFC 9112 |
-| 20.2 | 20 | flowchart | HTTP Response Anatomy | Status line → Headers → Blank line → Body | RFC 9112 |
+| 20.1 | 20 | flowchart | HTTP Request Anatomy | Method (GET/POST/PUT/DELETE/HEAD/OPTIONS/PATCH/CONNECT/TRACE) → Request-target (origin-form /path?query, absolute-form, authority-form, asterisk-form) → HTTP-version (HTTP/1.1) → Header fields (name: value pairs, colon-delimited) → CRLF delimiter (blank line) → Message body (framed by Content-Length or Transfer-Encoding: chunked) | RFC 9112, RFC 9110 |
+| 20.2 | 20 | flowchart | HTTP Response Anatomy | HTTP-version (HTTP/1.1) → Status-code (1xx/2xx/3xx/4xx/5xx) → Reason-phrase (informational text) → Header fields (name: value pairs, colon-delimited) → CRLF delimiter (blank line) → Message body (framed by Content-Length, Transfer-Encoding: chunked, or special cases per RFC 9112 Section 6) | RFC 9112, RFC 9110 |
 | 21.1 | 21 | flowchart | Research Notebook Entry | Date → Scope → Tools → Steps → Observations → Evidence | Original |
 
 ---

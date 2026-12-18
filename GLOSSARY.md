@@ -110,9 +110,21 @@
 
 **Content Security Policy (CSP)** — An HTTP header that restricts which sources can load scripts, styles, images, and other resources on a page. Introduced: Chapter 37.
 
+**Content-Length** — Header field indicating the size of the message body in octets; used for message framing when Transfer-Encoding is not present. Introduced: Chapter 20.
+
 **Cookie** — A small piece of data stored by the browser and sent with requests to the same origin, used for session management. Introduced: Chapter 5.
 
 **CORS** — Cross-Origin Resource Sharing, a browser mechanism that allows or restricts cross-origin HTTP requests. Introduced: Chapter 37.
+
+**Credential stuffing** — The automated use of breached username/password pairs against multiple services, exploiting password reuse. Introduced: Chapter 24 (defensive context only).
+
+**Cross-Site Request Forgery (CSRF)** — An attack where a victim's browser is induced to send a state-changing request to an application where the victim is authenticated. Introduced: Chapter 29.
+
+**Cross-Site Scripting (XSS)** — A vulnerability where untrusted data is included in a web page without proper encoding, causing the browser to execute script in the page's context. Introduced: Chapter 28.
+
+**CSS** — Cascading Style Sheets, a stylesheet language used to describe the presentation of HTML documents, including colors, layout, and fonts. Introduced: Chapter 6.
+
+**Chunked encoding** — A method of encoding HTTP message bodies where the payload is divided into chunks, each with its own size indicator (hex length prefix), allowing streaming without knowing the total length in advance. Introduced: Chapter 20 (defined in RFC 9112 Section 7.1). See also: Transfer-Encoding, Message framing.
 
 **Credential stuffing** — The automated use of breached username/password pairs against multiple services, exploiting password reuse. Introduced: Chapter 24 (defensive context only).
 
@@ -222,6 +234,18 @@
 
 **HTTPS** — HTTP over TLS, providing encrypted communication. Introduced: Chapter 5.
 
+**Header field** — A name-value pair in the HTTP header section conveying metadata about the message, sender, target resource, or connection. Syntax: `Field-Name: field-value`. Introduced: Chapter 20.
+
+**Hop-by-hop header** — An HTTP header consumed by intermediaries and not forwarded to the next hop (e.g., Connection, Keep-Alive, Proxy-Authenticate, Proxy-Authorization, TE, Trailer, Transfer-Encoding, Upgrade). Defined in RFC 9110 Section 7.6.1. Introduced: Chapter 20.
+
+**Host header** — Mandatory HTTP/1.1 request header specifying the target host and port (origin-form requests) or forwarded host (via X-Forwarded-Host). Used for virtual hosting and cache keys; must be validated against an allowlist to prevent Host header injection. Introduced: Chapter 20.
+
+**HTTP message framing** — The mechanism delimiting the message body: Transfer-Encoding: chunked (highest priority), Content-Length, special cases for 1xx/204/304/CONNECT, or connection close (legacy). Defined in RFC 9112 Section 6. Introduced: Chapter 20.
+
+**HTTP request smuggling** — An attack exploiting framing disagreements between frontend and backend parsers (CL.TE, TE.CL, TE.TE variants), allowing an attacker to smuggle a request that the backend interprets differently than the frontend. Introduced: Chapter 20.
+
+**HTTP response splitting** — An attack where CRLF injection into a response header (e.g., Location, Set-Cookie) terminates headers early and injects a second response body, potentially poisoning caches or stealing credentials. Introduced: Chapter 20.
+
 ---
 
 ## I
@@ -310,6 +334,12 @@
 
 **Multi-Account Containers (Firefox)** — Built-in feature isolating cookies/storage per container tab, enabling parallel sessions on same site. Introduced: Chapter 15.
 
+**Message body** — The payload data of an HTTP request or response message, following the header section and an empty line (CRLF delimiter). Framed by Transfer-Encoding: chunked, Content-Length, or special-case rules. Introduced: Chapter 20.
+
+**Message framing** — See HTTP message framing. Introduced: Chapter 20.
+
+**Method (HTTP)** — The action the client requests the server to perform (GET, POST, PUT, DELETE, HEAD, OPTIONS, PATCH, CONNECT, TRACE). Case-sensitive token in the request-line. Introduced: Chapter 5, expanded in Chapter 20.
+
 ## N
 
 **NAT (Network Address Translation)** — A networking mode where VMs share the host's IP address through a virtual router, with the hypervisor translating between internal and external addresses for outbound connections. Introduced: Chapter 13.
@@ -343,6 +373,8 @@
 **OWASP** — Open Web Application Security Project, a nonprofit foundation that produces free security resources (WSTG, ASVS, Cheat Sheets, Top 10). Introduced: Chapter 1.
 
 **OVA/OVF** — Open Virtualization Format (OVF) is an open standard for packaging and distributing virtual appliances; an OVA is a single tar archive containing an OVF package. Introduced: Chapter 13.
+
+**obs-fold** — Obsolete line folding in HTTP header fields (RFC 9110 Section 5.2), where a header field value could be split across multiple lines by inserting CRLF followed by whitespace. Deprecated due to parsing ambiguity and security risks (request smuggling); recipients should reject or replace with SP. Introduced: Chapter 20.
 
 ---
 
@@ -386,6 +418,8 @@
 
 **Rate Limit (RoE)** — A program-defined constraint on request frequency (e.g., requests per second, concurrent connections) to prevent service degradation; exceeding rate limits violates rules of engagement. Introduced: Chapter 17.
 
+**Reason-phrase** — The human-readable text following the status code in an HTTP status-line (e.g., "OK" in HTTP/1.1 200 OK). Not parsed by clients; purely informational per RFC 9110. Introduced: Chapter 20.
+
 **Reconnaissance** — The phase of security research where information about a target is gathered. In this book, limited to authorized lab environments. Introduced: Chapter 16.
 
 **Retest** — Re-verification that a reported vulnerability is fixed after the vendor deploys a patch. Introduced: Chapter 16.
@@ -403,6 +437,10 @@
 **Repaint** — The browser process of redrawing pixels for elements whose appearance changed without affecting layout (e.g., color, visibility); cheaper than reflow but still costly on large pages. Introduced: Chapter 6.
 
 **Request line** — The first line of an HTTP request, containing the method, target path, and HTTP version (e.g., GET /index.html HTTP/1.1). Introduced: Chapter 5.
+
+**Request-line** — Formal RFC 9110 term for the request line: method SP request-target SP HTTP-version CRLF. Parsed as a single line; no obs-fold allowed. Introduced: Chapter 20.
+
+**Request-target** — The target URI in an HTTP request-line; four forms per RFC 9110: origin-form (/path?query), absolute-form (http://host/path), authority-form (host:port for CONNECT), and asterisk-form (* for OPTIONS). Introduced: Chapter 20.
 
 **Responsible disclosure** — The practice of privately reporting a vulnerability to a vendor and allowing time for a fix before public disclosure. Introduced: Chapter 2.
 
@@ -468,6 +506,8 @@
 
 **Status line** — The first line of an HTTP response, containing the HTTP version, status code, and reason phrase (e.g., HTTP/1.1 200 OK). Introduced: Chapter 5.
 
+**Status-line** — Formal RFC 9110 term for the status line: HTTP-version SP status-code SP reason-phrase CRLF. Parsed as a single line; no obs-fold allowed. Introduced: Chapter 20.
+
 **Sticky Bit** — A special directory permission that restricts file deletion to the file owner, directory owner, or root. Introduced: Chapter 9.
 
 **Stored XSS** — A type of XSS where malicious script is permanently stored on the server (e.g., in a database) and served to other users. Introduced: Chapter 28.
@@ -495,6 +535,8 @@
 **TLS** — Transport Layer Security, the protocol providing encrypted communication over a network (successor to SSL). Introduced: Chapter 4.
 
 **TOCTOU** — Time-of-check to time-of-use, a race condition where the state of a resource changes between checking and using it. Introduced: Chapter 40.
+
+**Transfer-Encoding** — HTTP header field indicating the encoding applied to the message body for transfer (e.g., chunked). Per RFC 9112, overrides Content-Length for framing; multiple values form a chain. Key to request smuggling when mishandled. Introduced: Chapter 20.
 
 **Token** — In authentication, a piece of data representing a user's authenticated session or access rights. Introduced: Chapter 25.
 
