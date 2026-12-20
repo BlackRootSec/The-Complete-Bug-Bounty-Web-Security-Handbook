@@ -30,11 +30,11 @@
 | 18 | Understanding Application Attack Surfaces | III | Drafting | 2 | 10 | | Draft written; figures: 18.1 (Attack Surface Mapping Architecture), 18.2 (Layered Enumeration Flow) |
 | 19 | User Roles, Permissions and Trust Boundaries | III | Drafting | 2 | 6 | | Draft written; figures: 19.1 (RBAC Decision Flow), 19.2 (ABAC Decision Flow) |
 | 20 | Understanding HTTP Requests and Responses | III | Drafting | 2 | 17 | | Draft written; figures: 20.1 (HTTP Request Anatomy), 20.2 (HTTP Response Anatomy); glossary: obs-fold, Content-Length, Chunked encoding, Header field, Hop-by-hop header, Host header, HTTP message framing, HTTP request smuggling, HTTP response splitting, Message body, Message framing, Method (HTTP), Reason-phrase, Request-line, Request-target, Status-line, Transfer-Encoding |
-| 21 | Research Notes, Evidence and Reproducibility | III | Not Started | 0 | 0 | | |
-| 22 | Security Misconfiguration | IV | Not Started | 0 | 0 | | |
-| 23 | Information Disclosure | IV | Not Started | 0 | 0 | | |
-| 24 | Authentication Vulnerabilities | IV | Not Started | 0 | 0 | | |
-| 25 | Session Management Vulnerabilities | IV | Not Started | 0 | 0 | | |
+| 21 | Research Notes, Evidence and Reproducibility | III | Complete | 3 | 11 | 2026-12-18 | Verified; figures: 21.1 (Research Evidence Architecture), 21.2 (Evidence Lifecycle Sequence Diagram), 21.3 (Standardized Evidence Package Directory Layout); glossary: Chain of Custody, Environment lock, Evidence Manifest, GPG Clearsign, Idempotent PoC, Machine-Readable Output, Parameterized PoC, Pinned Dependency, RFC 3161 Timestamp, Research Notebook, Trusted Timestamping Authority (TSA) |
+| 22 | Security Misconfiguration | IV | Complete | 3 | 8 | 2026-12-18 | Verified; figures: 22.1 (Attack Surface Across Stack Layers), 22.2 (Detection/Remediation Workflow), 22.3 (Baseline Repository Structure); glossary: Configuration Baseline, Configuration Drift, Default Credentials, Directory Listing, Hardening, Security Headers, Security Misconfiguration, Verbose Errors |
+| 23 | Information Disclosure | IV | Complete | 3 | 11 | 2026-12-18 | Verified; figures: 23.1 (Attack Surface Across Stack Layers), 23.2 (Error Handling/Debug Detection Workflow), 23.3 (Secure Error Page Repository Structure); glossary: API Error Response, Cloud Storage Exposure, Debug Endpoint, Debug File, Default Page, Directory Browsing, Error-Based Disclosure, Source Code Exposure, Verbose Error Message, Source Map, Source Map Leakage |
+| 24 | Authentication Vulnerabilities | IV | Complete | 3 | 9 | 2026-12-18 | Verified; figures: 24.1 (Authentication Attack Surface Across Stack Layers), 24.2 (Session Regeneration and Authentication Flow), 24.3 (Secure Authentication and MFA Verification Workflow); glossary: Argon2id, Authentication Vulnerability, Account lockout, Credential Stuffing, MFA Bypass, Password Spraying, Session Fixation, Session Regeneration, User Enumeration, WebAuthn/FIDO2 |
+| 25 | Session Management Vulnerabilities | IV | Complete | 3 | 10 | 2026-12-19 | Verified; figures: 25.1 (session management architecture across stack layers), 25.2 (secure session lifecycle/fixation prevention), 25.3 (session validation/rotation decision flow); glossary: Session, Session Fixation, Session Hijacking, Session Identifier, Session Rotation, Secure Cookie Attribute, HttpOnly Cookie Attribute, SameSite Cookie Attribute, Token Binding, Absolute Timeout, Idle Timeout |
 | 26 | IDOR and Broken Access Control | IV | Not Started | 0 | 0 | | |
 | 27 | SQL Injection | IV | Not Started | 0 | 0 | | |
 | 28 | Cross-Site Scripting | IV | Not Started | 0 | 0 | | |
@@ -89,11 +89,11 @@
 ## Summary Counts
 
 - Total chapters: 73 (70 chapters + 3 final projects)
-- Not Started: 55
-- Drafting: 18
+- Not Started: 49
+- Drafting: 16
 - Technical Verification: 0
 - Editorial Review: 0
-- Complete: 0
+- Complete: 5
 
 ---
 

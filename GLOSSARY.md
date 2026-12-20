@@ -8,7 +8,17 @@
 
 ## A
 
+**Authentication Vulnerability** — A weakness in an application's mechanism for verifying the identity of a user or system, leading to unauthorized access, impersonation, or session compromise. Introduced: Chapter 24.
+
+**Account lockout** — A defensive control that disables an account after a configured number of failed authentication attempts. Introduced: Chapter 24.
+
+**Argon2id** — A memory-hard password hashing algorithm designed to resist GPU and ASIC cracking attacks by requiring significant memory and CPU resources; the recommended choice for password storage per OWASP and NIST. Introduced: Chapter 24.
+
 **Absolute path** — A file system path that begins from the root directory (e.g., `/etc/passwd` on Linux, `C:\Windows\System32` on Windows). Introduced: Chapter 9.
+
+**Absolute Timeout** — A hard limit on total session duration (typically 4–8 hours) after which the session is forcibly terminated and the user must re-authenticate, regardless of activity; limits the window of exposure if a session token is compromised. Introduced: Chapter 25.
+
+**Argon2id** — A memory-hard password hashing algorithm designed to resist GPU and ASIC cracking attacks by requiring significant memory and CPU resources; the recommended choice for password storage per OWASP and NIST. Introduced: Chapter 24.
 
 **Access control** — The mechanism by which a system grants or denies requests to access resources based on identity and permissions. Introduced: Chapter 19.
 
@@ -17,6 +27,7 @@
 **Attack Surface Mapping** — The process of enumerating and documenting all entry points, endpoints, and exposed services of a target to understand its scope and risk profile. Introduced: Chapter 17.
 
 **Account lockout** — A defensive control that disables an account after a configured number of failed authentication attempts. Introduced: Chapter 24.
+
 
 **ACK** — Acknowledgment flag in TCP, used to confirm receipt of data. Introduced: Chapter 4.
 
@@ -27,6 +38,8 @@
 **API endpoint** — A specific URL path exposed by an API that represents a resource or operation (e.g., /api/orders/123). Introduced: Chapter 7.
 
 **Application tier** — The server-side layer of a three-tier architecture that runs application code and business logic, mediating between the presentation tier (client) and the data tier (database). Introduced: Chapter 7.
+
+**API Error Response** — An error message returned by an API that inadvertently exposes sensitive information such as stack traces, internal paths, database schemas, or configuration details, aiding attackers in reconnaissance. Introduced: Chapter 23.
 
 **Attack surface** — The sum of all points where an application can receive input from untrusted sources. Introduced: Chapter 18.
 
@@ -90,9 +103,13 @@
 
 **Checksum** — A fixed-size value computed from data (e.g., SHA-256, SHA-512) used to verify integrity and detect corruption or tampering. Introduced: Chapter 8.
 
+**Cloud Storage Exposure** — A misconfiguration where cloud storage buckets (e.g., AWS S3, Azure Blob, GCS) are publicly accessible, allowing unauthorized read/write access to sensitive data, source code, or configuration files. Introduced: Chapter 23.
+
 **Controlled Folder Access** — A Windows Defender feature that protects designated folders from unauthorized modification by untrusted applications, mitigating ransomware and malicious writes. Introduced: Chapter 12.
 
 **Coverage Gain** — The incremental increase in attack surface coverage achieved by a specific enumeration step or technique; used in prioritization scoring. Introduced: Chapter 18.
+
+**Chain of Custody** — Chronological documentation of evidence handling, showing who collected, accessed, transferred, or modified evidence and when. Introduced: Chapter 21.
 
 **CIA Triad** — Confidentiality, Integrity, Availability: the three core goals of information security. Introduced: Chapter 1.
 
@@ -118,6 +135,8 @@
 
 **Credential stuffing** — The automated use of breached username/password pairs against multiple services, exploiting password reuse. Introduced: Chapter 24 (defensive context only).
 
+**Credential Stuffing** — The automated use of breached username/password pairs against multiple services, exploiting password reuse across platforms; mitigated by MFA, rate limiting, and credential breach monitoring. Introduced: Chapter 24 (defensive context only).
+
 **Cross-Site Request Forgery (CSRF)** — An attack where a victim's browser is induced to send a state-changing request to an application where the victim is authenticated. Introduced: Chapter 29.
 
 **Cross-Site Scripting (XSS)** — A vulnerability where untrusted data is included in a web page without proper encoding, causing the browser to execute script in the page's context. Introduced: Chapter 28.
@@ -126,14 +145,6 @@
 
 **Chunked encoding** — A method of encoding HTTP message bodies where the payload is divided into chunks, each with its own size indicator (hex length prefix), allowing streaming without knowing the total length in advance. Introduced: Chapter 20 (defined in RFC 9112 Section 7.1). See also: Transfer-Encoding, Message framing.
 
-**Credential stuffing** — The automated use of breached username/password pairs against multiple services, exploiting password reuse. Introduced: Chapter 24 (defensive context only).
-
-**Cross-Site Request Forgery (CSRF)** — An attack where a victim's browser is induced to send a state-changing request to an application where the victim is authenticated. Introduced: Chapter 29.
-
-**Cross-Site Scripting (XSS)** — A vulnerability where untrusted data is included in a web page without proper encoding, causing the browser to execute script in the page's context. Introduced: Chapter 28.
-
-**CSS** — Cascading Style Sheets, a stylesheet language used to describe the presentation of HTML documents, including colors, layout, and fonts. Introduced: Chapter 6.
-
 ## D
 
 **Data Flow Diagram (DFD)** — A diagram showing how data moves through a system, used in threat modeling to identify trust boundaries. Introduced: Chapter 61.
@@ -141,6 +152,18 @@
 **Denial of Service (DoS)** — An attack that makes a service unavailable to its intended users. *Not demonstrated in this book.* Introduced: Chapter 40 (defensive context only).
 
 **Directory traversal** — See Path Traversal. Introduced: Chapter 31.
+
+**Debug Endpoint** — An application endpoint (e.g., /debug, /actuator, /health, /metrics) exposed in production that provides internal application state, configuration, or diagnostics, enabling information disclosure. Introduced: Chapter 23.
+
+**Debug File** — A file generated during development or debugging (e.g., .map, .log, .tmp, backup files) that is inadvertently deployed to production, potentially revealing source code, stack traces, or internal paths. Introduced: Chapter 23.
+
+**Default Credentials** — Factory-set usernames and passwords that remain unchanged after deployment (e.g., admin/admin, root/root, postgres/postgres). Introduced: Chapter 22.
+
+**Default Page** — A web server's built-in default document (e.g., index.html, default.aspx, welcome.php) that may reveal server version, technology stack, or directory structure when no application index is present. Introduced: Chapter 23.
+
+**Directory Browsing** — A web server feature that lists directory contents when no default index file is present, potentially exposing source code, backup files, configuration files, or hidden endpoints to unauthorized users. Introduced: Chapter 23.
+
+**Directory Listing** — A web server feature that displays the contents of a directory when no index file (e.g., index.html) is present, potentially exposing source code, backup files, or hidden endpoints. Introduced: Chapter 22.
 
 **Disclosure Timeline** — The agreed schedule between researcher and vendor for coordinated public disclosure after a fix is deployed. Introduced: Chapter 16.
 
@@ -174,6 +197,12 @@
 
 **Element** — An HTML component defined by a start tag and end tag (or a self-closing tag), possibly containing attributes and child content; the basic building block of the DOM tree. Introduced: Chapter 6.
 
+**Error-Based Disclosure** — Information leakage through application error messages (stack traces, database errors, framework exceptions) that reveal internal architecture, technology stack, file paths, or sensitive data to unauthorized users. Introduced: Chapter 23.
+
+**Environment lock** — A file pinning exact versions of all dependencies (tools, libraries, container image digests) required to reproducibly execute proof-of-concept scripts. Introduced: Chapter 21.
+
+**Evidence Manifest** — A cryptographic inventory listing every evidence file with its hash (typically SHA-256), enabling tamper detection. Introduced: Chapter 21.
+
 **Encryption** — The process of converting plaintext into ciphertext using an algorithm and key, so that only authorized parties can read it. Introduced: Chapter 42.
 
 **Entity** — In XML, a named piece of content; external entities can reference local files or remote resources (basis of XXE). Introduced: Chapter 34.
@@ -202,6 +231,8 @@
 
 **GRUB** — GRand Unified Bootloader, the default bootloader for most Linux distributions including Kali; manages multi-boot and kernel selection at startup. Introduced: Chapter 8.
 
+**GPG Clearsign** — A digital signature format that wraps the signed data in plaintext alongside the signature, allowing verification without extracting the original. Introduced: Chapter 21.
+
 **Hall of Fame / Leaderboard** — Public ranking of researchers by bounties, signal, or valid reports. Introduced: Chapter 16.
 
 ---
@@ -221,6 +252,8 @@
 **Header** — Metadata sent with an HTTP request or response (e.g., Content-Type, Set-Cookie, Authorization). Introduced: Chapter 5.
 
 **HSTS** — HTTP Strict Transport Security, a header that tells browsers to only connect over HTTPS. Introduced: Chapter 37.
+
+**Hardening** — The process of reducing a system's attack surface by disabling unnecessary features, applying least privilege, configuring secure defaults, and removing default credentials. Introduced: Chapter 22.
 
 **HTML** — Hypertext Markup Language, the standard markup language for web pages. Introduced: Chapter 6.
 
@@ -251,6 +284,10 @@
 ## I
 
 **Idempotent method** — An HTTP method that produces the same result whether invoked once or multiple times (GET, PUT, DELETE, HEAD, OPTIONS). Introduced: Chapter 5.
+
+**Idempotent PoC** — A proof-of-concept script that produces identical results on every execution without side effects, enabling safe re-validation. Introduced: Chapter 21.
+
+**Idle Timeout** — A configurable duration of inactivity (typically 15–30 minutes) after which a session is automatically invalidated; resets on each valid request. Introduced: Chapter 25.
 
 **IDOR** — Insecure Direct Object Reference, where an application exposes a direct reference to an internal object (e.g., database key) without checking authorization. Introduced: Chapter 26.
 
@@ -322,11 +359,19 @@
 
 **MFA** — Multi-Factor Authentication, requiring two or more verification factors to authenticate. Introduced: Chapter 24.
 
+**MFA Bypass** — A vulnerability where multi-factor authentication controls are circumvented through implementation flaws, such as missing verification of the second factor, token reuse, or predictable backup codes. Introduced: Chapter 24 (defensive context only).
+
 **Middleware** — Software that sits between an application and the network or OS, often used for authentication, logging, and authorization checks. Introduced: Chapter 64.
 
 **Mirrored Networking** — A WSL2 networking mode (Windows 11 22H2+) where the Linux instance shares the Windows host's network stack directly, giving the Linux side the same IP addresses, interfaces, and DNS as the host, enabling seamless LAN visibility and IPv6 support. Introduced: Chapter 12.
 
+**Machine-Readable Output** — Structured output (JSON, CSV, SARIF) from a tool or script that can be programmatically parsed and validated without human interpretation. Introduced: Chapter 21.
+
 **Misconfiguration** — A security weakness caused by incorrect or incomplete security settings in software, servers, or cloud resources. Introduced: Chapter 22.
+
+**Configuration Baseline** — A documented, approved set of secure configuration settings for a system or component against which compliance is measured. Introduced: Chapter 22.
+
+**Configuration Drift** — The divergence of a running system's configuration from its defined baseline (IaC, golden image, policy) due to manual changes or unauthorized modifications. Introduced: Chapter 22.
 
 **Mixed Content** — HTTPS page loading subresources over HTTP; active mixed content (scripts, XHR) is blocked by modern browsers. Introduced: Chapter 15.
 
@@ -384,7 +429,13 @@
 
 **Parameterized query** — A database query where user data is supplied as parameters rather than concatenated into the SQL string, preventing SQL injection. Introduced: Chapter 27.
 
+**Parameterized PoC** — A proof-of-concept script that accepts target parameters (URL, headers, credentials) as runtime inputs rather than hardcoding them, enabling reuse across environments. Introduced: Chapter 21.
+
+**Pinned Dependency** — A dependency declared at an exact version or content-addressed digest (e.g., SHA-256) to guarantee reproducible builds and prevent supply-chain drift. Introduced: Chapter 21.
+
 **Payload** — The data portion of a transmitted message, or in security contexts, the code executed by an exploit. *No weaponized payloads are provided in this book.* Introduced: Chapter 27.
+
+**Password Spraying** — A brute-force technique that tests a small number of common passwords against many accounts to avoid per-account lockout thresholds; mitigated by MFA, rate limiting, and account lockout policies. Introduced: Chapter 24 (defensive context only).
 
 **Penetration test** — An authorized simulated attack on a system to evaluate its security. Introduced: Chapter 2.
 
@@ -412,11 +463,21 @@
 
 ## R
 
+**RFC 3161 Timestamp** — A cryptographic timestamp token issued by a Trusted Timestamping Authority (TSA) per RFC 3161, proving data existed at a specific time. Introduced: Chapter 21.
+
+**Research Notebook** — A version-controlled, chronologically ordered record of research sessions, hypotheses, commands, and findings; serves as the authoritative source for report generation and reproducibility. Introduced: Chapter 21.
+
 **Database** — An organized collection of structured data stored and accessed electronically, managed by a database management system (DBMS) such as MySQL, PostgreSQL, or SQLite. Introduced: Chapter 7.
 
 **Rate limiting** — A defensive control that restricts the number of requests a client can make within a time window. Introduced: Chapter 40.
 
 **Rate Limit (RoE)** — A program-defined constraint on request frequency (e.g., requests per second, concurrent connections) to prevent service degradation; exceeding rate limits violates rules of engagement. Introduced: Chapter 17.
+
+**Session Fixation** — A vulnerability where an attacker sets a user's session identifier before authentication, then hijacks the session after the user logs in; mitigated by session regeneration on privilege change. Introduced: Chapter 24 (defensive context only).
+
+**Session Regeneration** — The practice of issuing a new session identifier upon authentication, privilege escalation, or security-relevant state change to prevent session fixation attacks. Introduced: Chapter 24.
+
+**User Enumeration** — A vulnerability where an application reveals whether a username or email exists (e.g., via different error messages, timing differences, or HTTP status codes), enabling targeted attacks. Introduced: Chapter 24 (defensive context only).
 
 **Reason-phrase** — The human-readable text following the status code in an HTTP status-line (e.g., "OK" in HTTP/1.1 200 OK). Not parsed by clients; purely informational per RFC 9110. Introduced: Chapter 20.
 
@@ -478,6 +539,10 @@
 
 **Secure Boot** — A security standard developed by the PC industry to help ensure that a device boots using only software that is trusted by the Original Equipment Manufacturer (OEM). Introduced: Chapter 10.
 
+**Security Headers** — HTTP response headers that instruct browsers to enforce security policies, including Content-Security-Policy (CSP), Strict-Transport-Security (HSTS), X-Frame-Options, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy. Introduced: Chapter 22.
+
+**Security Misconfiguration** — A security weakness caused by incorrect or incomplete security settings in software, servers, or cloud resources, such as default credentials, debug mode enabled, directory listing, verbose errors, missing headers, or exposed administrative interfaces. Introduced: Chapter 22.
+
 **Secure SDLC** — A software development lifecycle that integrates security practices at every phase. Introduced: Chapter 61.
 
 **Selector** — A CSS pattern used to match one or more elements in the DOM for styling (e.g., a class selector `.btn` or an ID selector `#header`). Introduced: Chapter 6.
@@ -486,9 +551,21 @@
 
 **Session** — Server-side state associated with a user after authentication, typically identified by a session token. Introduced: Chapter 25.
 
+**Session Fixation** — An attack where an attacker forces a known session identifier on a victim before authentication, then uses that same session after the victim logs in; prevented by regenerating the session ID upon successful authentication. Introduced: Chapter 24, expanded in Chapter 25.
+
+**Session Hijacking** — The act of stealing or predicting a valid session identifier to impersonate an authenticated user without their credentials; mitigated by CSPRNG-generated tokens, Secure/HttpOnly/SameSite cookies, TLS, and short idle/absolute timeouts. Introduced: Chapter 25.
+
+**Session Identifier** — A cryptographically random token (minimum 128 bits, 256 bits recommended) generated by a CSPRNG (e.g., `crypto.randomBytes(32)`, `secrets.token_urlsafe(32)`) that uniquely identifies a user's session; must be unpredictable, unguessable, and never logged in full. Introduced: Chapter 25.
+
+**Session Rotation** — The practice of issuing a new session identifier while preserving session data at security-critical moments: successful authentication, MFA completion, privilege elevation, password change, or absolute timeout expiry; prevents fixation and limits hijacking windows. Introduced: Chapter 25.
+
 **Source (Client-Side)** — In taint analysis, a JavaScript API or DOM property that provides attacker-controllable input (e.g., `location.search`, `document.referrer`, `postMessage` data). Introduced: Chapter 18. See also: Sink (Client-Side), Taint Analysis.
 
+**Source Code Exposure** — The unintentional disclosure of application source code through misconfigured servers (directory listing, .git exposure, backup files, source maps), version control repositories, or debug endpoints, enabling attackers to analyze logic for vulnerabilities. Introduced: Chapter 23.
+
 **Source Map** — JSON file mapping minified/transpiled code positions to original source positions (line, column, name). Enables debugging original TypeScript/ES6 in production. Introduced: Chapter 15.
+
+**Source Map Leakage** — The unintentional deployment of source map files (*.map) to production environments, enabling reconstruction of original source code from minified assets and exposing application logic, internal paths, and potential secrets. Introduced: Chapter 23.
 
 **Sink (Client-Side)** — In taint analysis, a JavaScript API or DOM property that executes or renders data in a security-sensitive context (e.g., `innerHTML`, `eval()`, `document.write`, `location.href`). Introduced: Chapter 18. See also: Source (Client-Side), Taint Analysis.
 
@@ -534,6 +611,8 @@
 
 **TLS** — Transport Layer Security, the protocol providing encrypted communication over a network (successor to SSL). Introduced: Chapter 4.
 
+**Trusted Timestamping Authority (TSA)** — A trusted third party that issues RFC 3161 cryptographic timestamp tokens, proving data existed at a specific time without requiring trust in the requester's clock. Introduced: Chapter 21.
+
 **TOCTOU** — Time-of-check to time-of-use, a race condition where the state of a resource changes between checking and using it. Introduced: Chapter 40.
 
 **Transfer-Encoding** — HTTP header field indicating the encoding applied to the message body for transfer (e.g., chunked). Per RFC 9112, overrides Content-Length for framing; multiple values form a chain. Key to request smuggling when mishandled. Introduced: Chapter 20.
@@ -563,6 +642,14 @@
 **Validation** — See Input validation. Introduced: Chapter 63.
 
 **VDP (Vulnerability Disclosure Program)** — A program providing a safe harbor for reporting vulnerabilities without monetary rewards. Introduced: Chapter 16.
+
+**Verbose Error Message** — An error response that includes detailed diagnostic information such as stack traces, database queries, file paths, internal class names, or configuration details, enabling attackers to map application internals and identify attack vectors. Introduced: Chapter 23.
+
+**WebAuthn/FIDO2** — A web standard for passwordless authentication using public key cryptography and hardware authenticators (e.g., YubiKeys, platform biometrics), resistant to phishing and credential theft. Introduced: Chapter 24.
+
+**Verbose Errors** — Error responses that include stack traces, database queries, file paths, or internal implementation details, providing attackers with information useful for further exploitation. Introduced: Chapter 22.
+
+**Vulnerability Disclosure Program (VDP)** — See VDP. Introduced: Chapter 16.
 
 **Vulnerability Disclosure Program (VDP)** — See VDP. Introduced: Chapter 16.
 
