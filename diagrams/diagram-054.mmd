@@ -1,0 +1,32 @@
+flowchart TD
+    subgraph Client ["Client / Browser Layer"]
+        A1[Login / Registration Forms] --> A2[Client Validation]
+        A2 --> A3[Cookie / Token Storage]
+    end
+
+    subgraph App ["Application / API Layer"]
+        B1["/api/v1/login"] --> B2[Rate Limiting / Throttling]
+        B2 --> B3[Password Hashing / Verify]
+        B3 --> B4[Session Generation]
+    end
+
+    subgraph IdP ["Identity Provider Layer"]
+        C1[OAuth 2.0 / OIDC Endpoints] --> C2[SAML ACS Endpoint]
+        C2 --> C3[Third-Party SSO]
+    end
+
+    subgraph Infra ["Infrastructure Layer"]
+        D1[User Database / Password Hashes]
+        D2[Redis Session Store]
+        D3[JWT Signing Secrets]
+    end
+
+    Client --> App
+    App --> Infra
+    Client --> IdP
+    IdP --> Infra
+
+    style Client fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style App fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style IdP fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    style Infra fill:#f3e5f5,stroke:#4a148c,stroke-width:2px

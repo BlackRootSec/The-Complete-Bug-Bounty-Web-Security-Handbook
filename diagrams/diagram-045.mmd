@@ -1,0 +1,32 @@
+flowchart TD
+    subgraph "Research Workstation"
+    A[Researcher] --> B[Structured Notebook<br/>Obsidian/Logseq/Joplin + Git]
+    A --> C[Evidence Collector<br/>Custom Scripts / CI Pipeline]
+    B --> D[Git Repository<br/>Commits = Timeline]
+    C --> E[Evidence Store<br/>Files + Manifest + Signatures]
+    D --> F[Report Generator<br/>Pandoc / Custom Template]
+    E --> F
+    end
+
+    subgraph "Integrity Layer"
+    G[SHA-256 Manifest]
+    H[GPG Clearsign]
+    I[RFC 3161 Timestamp]
+    G --> H
+    H --> I
+    E --> G
+    end
+
+    subgraph "Reproducibility Layer"
+    J[PoC Scripts<br/>Parametrized, Pinned]
+    K[Container Images<br/>Docker/Podman]
+    L[Environment Lock<br/>requirements.lock / Cargo.lock]
+    J --> K
+    K --> L
+    F --> J
+    end
+
+    style B fill:#69f,stroke:#333
+    style E fill:#f96,stroke:#333
+    style G fill:#9f9,stroke:#333
+    style J fill:#9f9,stroke:#333

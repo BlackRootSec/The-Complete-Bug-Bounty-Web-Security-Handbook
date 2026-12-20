@@ -1,0 +1,20 @@
+flowchart TD
+    A[Hardware: TPM 2.0 / Secure Boot] --> B[UEFI / Bootloader]
+    B --> C[NT Kernel: Security Reference Monitor]
+    C --> D[LSA: Local Security Authority]
+    D --> E[Windows Security Subsystem: UAC & Integrity Levels]
+    E --> F[User Mode: Windows Terminal, PowerShell, Win-Kex]
+    
+    subgraph "Defensive Shield"
+    G[Windows Defender & Firewall]
+    H[AMSI: Script Inspection]
+    I[BitLocker: Disk Encryption]
+    end
+    
+    G -.-> E
+    H -.-> F
+    I -.-> C
+    
+    style A fill:#f96,stroke:#333
+    style C fill:#69f,stroke:#333
+    style G fill:#9f9,stroke:#333

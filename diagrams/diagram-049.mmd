@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant R as Researcher
+    participant S as Scanner (Nuclei/ZAP)
+    participant T as Target (Lab)
+    participant I as IaC Repo
+    participant P as Policy Engine (OPA/Checkov)
+    participant C as CI/CD Pipeline
+
+    R->>S: Configure scan profile (tech stack, auth)
+    S->>T: Passive header scan
+    T-->>S: Headers, server version, cookies
+    S->>T: Active scan (Nuclei templates)
+    T-->>S: Findings: debug endpoints, dir listing, etc.
+    S-->>R: Raw findings (JSON/SARIF)
+
+    R->>I: Review IaC (Dockerfile, K8s manifests, TF)
+    I-->>R: Current config state
+    R->>P: Define/validate policies
+    P-->>R: Policy violations (drift, insecure defaults)
+
+    R->>C: Add verification stage
+    C->>T: Deploy hardened config
+    C->>S: Post-deploy verification scan
+    S-->>C: Pass/Fail gate
+    C-->>R: Deployment status

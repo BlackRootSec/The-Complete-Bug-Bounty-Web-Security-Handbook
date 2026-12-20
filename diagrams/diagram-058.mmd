@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant U as User Browser
+    participant A as Application
+    participant S as Session Store Redis
+    participant L as Load Balancer WAF
+    Note over U,A: Initial Authentication
+    U->>A: POST /api/v1/login username password
+    A->>A: Verify credentials Argon2id
+    A->>S: DESTROY old session if any
+    A->>A: Generate new session ID crypto.randomBytes 32
+    A->>S: SET session:new_id user_id roles created last_access idle_ttl=900 abs_ttl=28800
+    A-->>U: 200 OK Set-Cookie: session=new_id Secure HttpOnly SameSite=Lax Path=/ __Host-
+    Note over U,A: Access Protected Resource
+    U->>L: GET /dashboard Cookie: session=new_id
+    L->>A: Forward request cookie
+    A->>S: GET session:new_id
+    S-->>A: Session data valid not expired
+    A->>S: EXPIRE session:new_id 900 refresh idle TTL
+    A-->>U: 200 OK Dashboard HTML
+    Note over U,A: Logout
+    U->>A: POST /api/v1/logout Cookie: session=new_id
+    A->>S: DEL session:new_id
+    A-->>U: 200 OK Set-Cookie: session= Expires=Thu 01 Jan 1970 00:00:00 GMT Secure HttpOnly SameSite=Lax Path=/
+    Note over U,A: Session Fixation Attempt Blocked
+    U->>A: GET /login?sessionid=attacker_token
+    A->>A: Ignore sessionid parameter no pre-session created
+    A->>U: 200 OK Login page no Set-Cookie

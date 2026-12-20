@@ -1,0 +1,10 @@
+flowchart TD
+    A[User Terminal Input: command args] -->|stdin Parsed Tokens| B[Shell Process: fork and execve]
+    B -->|Kernel Syscall Validation| C{POSIX Permission Check}
+    C -->|Owner Group Other Match| D[Process Execution File Descriptors]
+    C -->|Access Denied| E[Permission Denied Error to stderr]
+    D -->|Read Write Execute| F[Virtual Filesystem Switch FHS Tree]
+    F -->|Storage Access| G[etc var home bin]
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style C fill:#bbf,stroke:#333,stroke-width:2px
+    style G fill:#bfb,stroke:#333,stroke-width:2px

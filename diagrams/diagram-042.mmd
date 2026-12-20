@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant User
+    participant Client
+    participant PDP as Policy Decision Point
+    participant PEP as Policy Enforcement Point
+    User->>Client: Authenticated request
+    Client->>PEP: Forward request + attributes
+    PEP->>PDP: Evaluate authorization policy
+    PDP-->>PEP: Permit or Deny
+    PEP-->>Client: Allow/Deny response
+    alt Permit
+        Client->>User: Resource accessed
+    else Deny
+        Client->>User: 403 Forbidden
+    end

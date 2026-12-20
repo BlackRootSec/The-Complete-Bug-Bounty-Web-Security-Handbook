@@ -1,0 +1,10 @@
+flowchart TD
+    A[Discovery<br/>vulnerability found within scope] --> B[Private report<br/>submitted to vendor]
+    B --> C[Triage<br/>vendor acknowledges and validates]
+    C --> D[Remediation<br/>fix developed and deployed]
+    D --> E[Verification<br/>fix confirmed effective]
+    E --> F[Public disclosure<br/>details published after fix]
+    B -.->|Agreed deadline passes<br/>without fix| F
+    style A fill:#9cf,stroke:#333
+    style D fill:#9c6,stroke:#333
+    style F fill:#9c6,stroke:#333

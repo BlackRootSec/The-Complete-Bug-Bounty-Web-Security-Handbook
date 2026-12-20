@@ -1,0 +1,17 @@
+flowchart TD
+    A[Base Disk: kali-base.vmdk] --> B[Snapshot 1: Clean Install]
+    B --> C[Snapshot 2: Tools Installed]
+    C --> D[Snapshot 3: Recon Complete]
+    C --> E[Snapshot 3a: Exploit Test A]
+    E --> F[Snapshot 4a: Post-Exploit A]
+    C --> G[Snapshot 3b: Exploit Test B]
+    G --> H[Snapshot 4b: Post-Exploit B]
+
+    style A fill:#6f6,stroke:#333
+    style B fill:#ff9,stroke:#333
+    style C fill:#ff9,stroke:#333
+    style D fill:#9f9,stroke:#333
+    style E fill:#f99,stroke:#333
+    style F fill:#f99,stroke:#333
+    style G fill:#f99,stroke:#333
+    style H fill:#f99,stroke:#333

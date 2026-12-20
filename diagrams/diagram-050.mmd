@@ -1,0 +1,41 @@
+flowchart TD
+    baselines[/config-baselines/]
+    baselines --> web[web-servers/]
+    baselines --> app[app-frameworks/]
+    baselines --> db[databases/]
+    baselines --> container[containers/]
+    baselines --> k8s[kubernetes/]
+    baselines --> cloud[cloud/]
+    baselines --> cicd[ci-cd/]
+
+    web --> nginx[nginx.conf.hardened]
+    web --> apache[apache2.conf.hardened]
+    web --> iis[web.config.hardened]
+
+    app --> django[django-settings.yaml]
+    app --> spring[spring-boot.yaml]
+    app --> express[express-helmet.js]
+    app --> dotnet[aspnetcore.json]
+
+    db --> postgres[postgresql.conf.hardened]
+    db --> mysql[my.cnf.hardened]
+    db --> mongo[mongod.conf.hardened]
+    db --> redis[redis.conf.hardened]
+
+    container --> dockerfile[Dockerfile.secure]
+    container --> compose[docker-compose.secure.yml]
+    container --> bench[docker-bench-security.sh]
+
+    k8s --> rbac[rbac-policies.yaml]
+    k8s --> psp[pod-security-standards.yaml]
+    k8s --> netpol[network-policies.yaml]
+    k8s --> gatekeeper[gatekeeper-policies/]
+
+    cloud --> aws[aws-iam-policies/]
+    cloud --> azure[azure-policies/]
+    cloud --> gcp[gcp-org-policies/]
+
+    cicd --> checkov[checkov-config.yaml]
+    cicd --> semgrep[semgrep-rules/]
+    cicd --> gitleaks[gitleaks.toml]
+    cicd --> sbom[sbom-generation.yml]

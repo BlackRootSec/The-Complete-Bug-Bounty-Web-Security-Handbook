@@ -1,0 +1,19 @@
+flowchart TD
+    subgraph "HTTP/1.1 Response Anatomy (Figure 20.2)"
+    A[Status Line] --> B[HTTP Version]
+    A --> C[Status Code]
+    A --> D[Reason Phrase]
+    E[Header Fields] --> F[Date]
+    E --> G[Server]
+    E --> H[Content-Type]
+    E --> I[Content-Length / Transfer-Encoding]
+    E --> J[Set-Cookie]
+    E --> K[Custom Headers]
+    L[Empty Line CRLF]
+    M[Message Body] --> N[Payload Data]
+    end
+
+    style A fill:#69f,stroke:#333
+    style E fill:#f96,stroke:#333
+    style L fill:#9f6,stroke:#333
+    style M fill:#f69,stroke:#333

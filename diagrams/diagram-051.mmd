@@ -1,0 +1,52 @@
+flowchart TD
+    subgraph "Infrastructure Layer"
+        LB[Load Balancer / WAF]
+        CDN[CDN / Edge Network]
+        FW[Firewall / Security Groups]
+    end
+
+    subgraph "Platform Layer"
+        WS[Web Server: nginx/Apache/IIS]
+        AS[App Server: Node/Java/Go/Python/PHP]
+        DB["(Database: Postgres/MySQL/Mongo/Redis)"]
+        MQ[Message Queue: RabbitMQ/Kafka]
+    end
+
+    subgraph "Application Layer"
+        FWK[Framework Config]
+        MW[Middleware Stack]
+        API[API Endpoints]
+        UI[Static Assets / SPA]
+    end
+
+    subgraph "Cloud / Orchestration"
+        K8S[Kubernetes Cluster]
+        CS[Cloud Services: S3, RDS, Blob, Storage]
+        CICD[CI/CD Pipeline]
+    end
+
+    LB --> WS
+    CDN --> WS
+    FW --> WS
+    WS --> AS
+    AS --> DB
+    AS --> MQ
+    AS --> FWK
+    FWK --> MW
+    MW --> API
+    MW --> UI
+    K8S --> WS
+    K8S --> AS
+    CS --> DB
+    CICD --> K8S
+    CICD --> CS
+
+    style LB fill:#69f,stroke:#333
+    style WS fill:#f96,stroke:#333
+    style AS fill:#9f9,stroke:#333
+    style DB fill:#f99,stroke:#333
+    style K8S fill:#9cf,stroke:#333
+    style CICD fill:#f6c,stroke:#333
+
+    classDef disclosure fill:#fff3cd,stroke:#856404,stroke-width:2px;
+    class LB,WS,AS,DB,K8S,CS disclosure;

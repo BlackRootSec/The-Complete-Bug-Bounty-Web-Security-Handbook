@@ -1,0 +1,30 @@
+flowchart TD
+    subgraph HostOS
+    A[Docker Client] -->|REST API| B[Docker Daemon dockerd]
+    B --> C[Containerd]
+    C --> D[runsh runc Container Runtime]
+    end
+    subgraph ImageStore
+    E[Image Layers read-only]
+    F[Union FS overlay2]
+    end
+    subgraph RunningContainers
+    G[Container 1: Web App]
+    H[Container 2: Database]
+    I[Container 3: Tooling]
+    end
+    subgraph Registry
+    J[Docker Hub Private Registry]
+    end
+    A -->|docker pull| J
+    J -->|layers| E
+    E --> F
+    F --> G
+    F --> H
+    F --> I
+    D --> G
+    D --> H
+    D --> I
+    style A fill:#69f,stroke:#333
+    style B fill:#f96,stroke:#333
+    style J fill:#9f9,stroke:#333

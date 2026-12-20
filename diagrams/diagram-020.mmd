@@ -1,0 +1,14 @@
+graph LR
+    subgraph Windows_Host [Windows 11 Host]
+        Apps[Windows Apps]
+        HyperV[Hyper-V Architecture]
+    end
+    subgraph Kali_WSL [Kali Linux WSL2 Instance]
+        Kernel[Shared Linux Kernel]
+        RootFS[Kali Root Filesystem]
+        Kex[Win-Kex / GUI]
+    end
+    HyperV <--> Kernel
+    Kernel <--> RootFS
+    Apps <--> RootFS
+    Kex <--> Apps

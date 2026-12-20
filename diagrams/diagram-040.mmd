@@ -1,0 +1,56 @@
+flowchart TD
+    START([Target in Scope]) --> PASSIVE[Layer 1: Passive Recon]
+    PASSIVE --> DNS[Subdomain Enum subfinder/amass/crt.sh]
+    PASSIVE --> ARCHIVE[Archive Mining wayback/gau/urlscan]
+    PASSIVE --> GIT[Code Search GitHub/GitLab public]
+    PASSIVE --> DEPS[Dependency Analysis npm/pypi/maven]
+    PASSIVE --> TECH[Tech Fingerprint Wappalyzer/builtwith]
+    
+    DNS --> CRAWL[Layer 2: Active Crawl]
+    ARCHIVE --> CRAWL
+    GIT --> CRAWL
+    DEPS --> CRAWL
+    TECH --> CRAWL
+    
+    CRAWL --> KATANA[Katana/hakrawler/gau]
+    CRAWL --> SCHEMA[Schema Download OpenAPI/GraphQL/gRPC]
+    CRAWL --> JS[JS Download & Analysis]
+    CRAWL --> ROBOTS[robots.txt/sitemap/.well-known]
+    
+    KATANA --> CORPUS[URL Corpus Normalized, Deduped]
+    SCHEMA --> CORPUS
+    JS --> CORPUS
+    ROBOTS --> CORPUS
+    
+    CORPUS --> PARAM[Layer 3: Parameter Discovery]
+    PARAM --> OBSERVED[Observed Params from requests]
+    PARAM --> SCHEMA_PARAMS[Schema Params from OpenAPI/GraphQL]
+    PARAM --> JS_PARAMS[JS Static Params fetch/axios patterns]
+    PARAM --> BRUTE[Brute Force Arjun/Param Miner]
+    PARAM --> INFERRED[Inferred Params pattern-based]
+    
+    OBSERVED --> CATALOG[Unified Attack Surface Catalog]
+    SCHEMA_PARAMS --> CATALOG
+    JS_PARAMS --> CATALOG
+    BRUTE --> CATALOG
+    INFERRED --> CATALOG
+    
+    JS --> SOURCES[Source/Sink Analysis]
+    SOURCES --> CATALOG
+    
+    CATALOG --> SCORE[Prioritization Scoring Engine]
+    SCORE --> PLAN[Test Plan Generation]
+    PLAN --> ROE{RoE Compliant?}
+    ROE -->|Yes| EXECUTE[Execute Tests]
+    ROE -->|No| ADJUST[Adjust Rate/ Scope/Technique]
+    ADJUST --> PLAN
+    
+    style START fill:#69f,stroke:#333
+    style PASSIVE fill:#9f9,stroke:#333
+    style CRAWL fill:#9f9,stroke:#333
+    style PARAM fill:#9f9,stroke:#333
+    style CATALOG fill:#ff9,stroke:#333
+    style SCORE fill:#f96,stroke:#333
+    style PLAN fill:#6f6,stroke:#333
+    style ROE fill:#f66,stroke:#333
+    style EXECUTE fill:#6f6,stroke:#333

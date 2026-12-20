@@ -1,0 +1,15 @@
+flowchart TD
+    subgraph VirtualMachine
+    A[Guest OS Kernel] --> B[Guest User Space]
+    B --> C[App]
+    D[Hypervisor] -->|virtualized hardware| A
+    style D fill:#f96,stroke:#333
+    end
+    subgraph Container
+    E[Host Kernel shared] --> F[Container User Space]
+    F --> G[App]
+    H[Container Runtime] -->|namespaces cgroups| F
+    style H fill:#69f,stroke:#333
+    end
+    style A fill:#ff9,stroke:#333
+    style E fill:#9f9,stroke:#333

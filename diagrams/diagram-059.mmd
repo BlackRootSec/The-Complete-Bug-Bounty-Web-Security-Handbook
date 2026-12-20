@@ -1,0 +1,32 @@
+flowchart TD
+    subgraph SessionSecurityDecisionFlow
+    A[Request Received] --> B{Session Cookie Present?}
+    B -->|No| C[Anonymous Request No Session Required]
+    B -->|Yes| D[Extract Session ID]
+    D --> E{Valid Format? Base64url 32+ bytes}
+    E -->|No| F[Reject: 401 Invalid Token Log Security Event]
+    E -->|Yes| G[Lookup in Session Store]
+    G --> H{Session Exists?}
+    H -->|No| I[Reject: 401 Not Found Clear Client Cookie]
+    H -->|Yes| J{Expired? Idle gt idle_ttl OR Created gt abs_ttl}
+    J -->|Yes| K[Destroy Session Reject: 401 Expired]
+    J -->|No| L{Binding Checks Enabled?}
+    L -->|Yes| M{IP UA TLS Fingerprint Match?}
+    M -->|No| N[Destroy Session Reject: 401 Binding Failed Log Security Event]
+    M -->|Yes| O[Valid Session]
+    L -->|No| O
+    O --> P[Update last_access Refresh Idle TTL]
+    P --> Q[Attach Session to Request Proceed to Handler]
+    end
+    subgraph PrivilegeChangeRotation
+    R[Auth Success Role Elevation MFA Complete] --> S[Destroy Current Session]
+    S --> T[Generate New Crypto Token]
+    T --> U[Create New Session Record with Updated Privileges]
+    U --> V[Issue New Set-Cookie __Host- Prefix]
+    end
+    style F fill:#f99,stroke:#c00
+    style I fill:#f99,stroke:#c00
+    style K fill:#f99,stroke:#c00
+    style N fill:#f99,stroke:#c00
+    style Q fill:#9f9,stroke:#060
+    style V fill:#9f9,stroke:#060

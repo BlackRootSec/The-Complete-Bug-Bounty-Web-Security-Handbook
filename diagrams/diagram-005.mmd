@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph Sender[""Sending Host (Encapsulation)""]
+        A[Application Data<br/>HTTP request] --> B[TCP Header<br/>source/dest port, seq]
+        B --> C[IP Header<br/>source/dest IP]
+        C --> D[Ethernet Header + Trailer<br/>MAC addresses, FCS]
+        D --> E[Physical Signal<br/>bits on wire]
+    end
+    subgraph Network["Network"]
+        E --> F[Routers, Switches<br/>forward based on IP/MAC]
+    end
+    subgraph Receiver[""Receiving Host (Decapsulation)""]
+        F --> E2[Physical Signal]
+        E2 --> D2[Ethernet Header verified]
+        D2 --> C2[IP Header verified]
+        C2 --> B2[TCP Header verified]
+        B2 --> A2[Application Data<br/>HTTP response]
+    end
+    style Sender fill:#9cf,stroke:#333
+    style Receiver fill:#9c6,stroke:#333

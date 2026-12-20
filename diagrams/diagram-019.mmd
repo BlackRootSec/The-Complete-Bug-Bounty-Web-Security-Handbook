@@ -1,0 +1,12 @@
+graph TD
+    A[Start: Need Kali Linux] --> B{What is your host OS?}
+    B -- Windows 10/11 --> C{Do you need full isolation?}
+    B -- Bare Metal / Linux --> D[Native ISO Install]
+    C -- Yes: Full Isolation --> E[Virtual Machine Image]
+    C -- No: Integration Preferred --> F[WSL2 / kali-linux-wsl]
+    E --> G[VMware / VirtualBox]
+    F --> H[Microsoft Store / WSL --install]
+    D --> I[Post-Install Hardening]
+    G --> I
+    H --> I
+    I --> J[Ready for Research]

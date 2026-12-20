@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph Network["Network"]
+        A[HTTP response<br/>HTML body]
+    end
+    subgraph Parse["Parse"]
+        B[HTML parser -> DOM tree]
+        C[CSS parser -> CSSOM]
+    end
+    subgraph Render["Render"]
+        D[DOM + CSSOM -> Render tree]
+        E[Layout -> geometry]
+        F[Paint -> pixels]
+    end
+    subgraph Script["JavaScript"]
+        G[<script> execution<br/>DOM access via document]
+    end
+    subgraph Display["Display"]
+        H[Screen]
+    end
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    G -.->|may modify| D
+    F --> H
+    style Network fill:#f9f,stroke:#333
+    style Display fill:#9c6,stroke:#333

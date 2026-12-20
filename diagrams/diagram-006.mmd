@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph Application["Application Layer<br/>HTTP, HTTPS, DNS, SMTP"]
+        A[HTTP request/response]
+        B[TLS encryption]
+    end
+    subgraph Transport["Transport Layer<br/>TCP, UDP"]
+        C[Ports, connections, reliability]
+    end
+    subgraph Internet["Internet Layer<br/>IP, ICMP"]
+        D[IP addressing, routing]
+    end
+    subgraph Link["Network Interface Layer<br/>Ethernet, ARP"]
+        E[MAC addresses, local delivery]
+    end
+    A --> C
+    C --> D
+    D --> E
+    subgraph Controls["Security Controls"]
+        F[WAF: Application layer]
+        G[TLS: Transport/Session]
+        H[Firewall: Internet/Transport]
+        I[Port security: Link layer]
+    end
+    Controls -.->|inspects/filter| A
+    Controls -.->|inspects/filter| C
+    Controls -.->|inspects/filter| D
+    style Application fill:#9cf,stroke:#333
+    style Controls fill:#9c6,stroke:#333

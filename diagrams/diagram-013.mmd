@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph HTML["HTML Source"]
+        A[<html>]
+        B[<head>]
+        C[<body>]
+        D[<h1 id="title">Hello</h1>]
+        E[<p>Welcome</p>]
+    end
+    subgraph DOM[""DOM Tree (in-memory)""]
+        F[document]
+        G[html element]
+        H[head element]
+        I[body element]
+        J[h1 element #title]
+        K["text: Hello"]
+        L[p element]
+        M["text: Welcome"]
+    end
+    A --> F
+    F --> G
+    G --> H
+    G --> I
+    I --> J
+    J --> K
+    I --> L
+    L --> M
+    style HTML fill:#f9f,stroke:#333
+    style DOM fill:#9cf,stroke:#333

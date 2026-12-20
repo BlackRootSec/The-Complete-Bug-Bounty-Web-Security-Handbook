@@ -1,0 +1,32 @@
+flowchart TB
+    subgraph Client[""Client (Browser)""]
+        A[User enters https://example.com]
+    end
+    subgraph DNS["DNS Resolution"]
+        B[Resolver queries for example.com]
+        C[Returns IP address: 93.184.216.34]
+    end
+    subgraph TCP[""TCP Connection (port 443)""]
+        D[Three-way handshake: SYN, SYN-ACK, ACK]
+    end
+    subgraph TLS["TLS Handshake"]
+        E[ClientHello / ServerHello]
+        F[Server presents certificate]
+        G[Client verifies certificate vs. trusted CAs]
+        H[Session keys established]
+    end
+    subgraph App["Application Data"]
+        I[HTTP GET / over encrypted TLS]
+        J[HTTP response over encrypted TLS]
+    end
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    style Client fill:#9cf,stroke:#333
+    style App fill:#9c6,stroke:#333

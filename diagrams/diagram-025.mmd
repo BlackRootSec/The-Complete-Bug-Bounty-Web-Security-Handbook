@@ -1,0 +1,19 @@
+flowchart TD
+    A[Host: Windows Terminal Console] --> B[PowerShell Engine: Parser Compiler]
+    B --> C[Pipeline Processor]
+    C --> D[Cmdlet: Get-Process]
+    D --> E[.NET Object: System.Diagnostics.Process]
+    E --> F[Pipeline: Where-Object CPU gt 10]
+    F --> G[Format-Table Out-GridView]
+    subgraph DataStoresViaProviders
+    H[FileSystem C]
+    I[Registry HKLM]
+    J[Certificate Cert]
+    K[Environment Env]
+    end
+    C -.-> H
+    C -.-> I
+    C -.-> J
+    C -.-> K
+    style B fill:#69f,stroke:#333
+    style E fill:#9f9,stroke:#333

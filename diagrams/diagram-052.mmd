@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant R as Researcher
+    participant S as Scanner (Nuclei/ZAP/Manual)
+    participant T as Target (Lab)
+    participant F as File System
+    participant A as API
+    participant C as CI/CD
+
+    R->>S: Configure scan profile (tech stack, known frameworks)
+    S->>T: Passive header analysis + fingerprinting
+    T-->>S: Headers, server version, cookies, error responses
+    S->>T: Active scan (Nuclei templates for disclosures)
+    T-->>S: Findings: stack traces, source code, debug endpoints, etc.
+    S->>F: Search for debug files, backup files, source maps
+    F-->>S: List of exposed files (.env, .git/, *.map, backup.sql)
+    S->>A: Query API error endpoints, trigger errors
+    A-->>S: Error responses with details, stack traces, internal IDs
+    S-->>R: Raw findings (JSON/SARIF) with severity and categories
+
+    R->>C: Add verification stage
+    C->>T: Deploy hardened error handling
+    C->>S: Post-deploy verification scan
+    S-->>C: Pass/Fail gate (no disclosures detected)
+    C-->>R: Deployment status with verification report

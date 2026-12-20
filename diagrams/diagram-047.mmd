@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph "Evidence Package Structure"
+    A[engagement-<prog>-<date>/]
+    A --> B[notebook/]
+    A --> C[evidence/]
+    A --> D[poc/]
+    A --> E[manifests/]
+    A --> F[report/]
+    A --> G[environment.lock]
+
+    B --> B1[YYYY-MM-DD-phase.md]
+    C --> C1[http-logs/*.har]
+    C --> C2[screenshots/*.png]
+    C --> C3[tool-output/*.json]
+    D --> D1[<vuln>-<target>.py]
+    D --> D2[<vuln>-<target>.sh]
+    E --> E1[manifest.sha256]
+    E --> E2[manifest.sha256.asc]
+    E --> E3[manifest.tsr]
+    F --> F1[findings.yaml]
+    F --> F2[report.md]
+    F --> F3[report.pdf]
+    end
+
+    style A fill:#69f,stroke:#333
+    style E fill:#f96,stroke:#333
+    style D fill:#9f9,stroke:#333

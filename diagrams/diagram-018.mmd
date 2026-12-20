@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant C as Client
+    participant GW as API Gateway / WAF
+    participant A as Application
+    participant D as Database
+    C->>GW: HTTPS GET /api/orders/123 + Bearer token
+    GW->>GW: Validate token signature + rate limit
+    GW->>A: Forward request with identity claims
+    A->>A: Check ownership of order 123 for this identity
+    A->>D: SELECT ... WHERE id = 123 AND owner_id = ?
+    D-->>A: Return order row
+    A-->>GW: HTTP 200 + JSON order (minimal fields)
+    GW-->>C: HTTP 200 + JSON order

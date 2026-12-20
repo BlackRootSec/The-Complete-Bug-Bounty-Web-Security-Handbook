@@ -1,0 +1,34 @@
+flowchart TD
+    subgraph "Security Research Workflow"
+    A[Target Application] -->|Interact| B[Firefox DevTools / Chrome DevTools]
+    B --> C[Network Panel: API Discovery]
+    C --> D[Filter: JSON, GraphQL, POST]
+    D --> E[Copy as cURL / HAR Export]
+    E --> F[Automated Testing: ffuf, nuclei]
+    
+    B --> G[Sources/Debugger: Static Analysis]
+    G --> H[Source Maps -> Original Code]
+    H --> I[Breakpoints on Sinks]
+    I --> J[Trace Source -> Sink]
+    
+    B --> K[Application/Storage: Data Audit]
+    K --> L[Cookies: Flags, Scope]
+    K --> M[localStorage/IndexedDB: Secrets]
+    K --> N[Service Workers: Scope, Caches]
+    
+    B --> O[Security Panel: TLS Validation]
+    O --> P[Certificate Chain]
+    O --> Q[Mixed Content]
+    O --> R[CT Compliance]
+    
+    B --> S[Console: Dynamic Testing]
+    S --> T[CSP Evaluation]
+    S --> U[postMessage Tracing]
+    S --> V[Custom Snippets]
+    end
+    
+    style B fill:#69f,stroke:#333
+    style F fill:#f96,stroke:#333
+    style J fill:#f96,stroke:#333
+    style N fill:#f96,stroke:#333
+    style R fill:#f96,stroke:#333

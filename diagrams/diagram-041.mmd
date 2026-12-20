@@ -1,0 +1,9 @@
+flowchart TD
+    A[User authenticates] --> B{Session valid?}
+    B -- No --> C[Deny / Redirect to login]
+    B -- Yes --> D[Lookup user's roles]
+    D --> E[Retrieve permission set for requested action]
+    E --> F{Permission granted?}
+    F -- No --> C
+    F -- Yes --> G[Allow action + log decision]
+    G --> H[Audit log entry written]

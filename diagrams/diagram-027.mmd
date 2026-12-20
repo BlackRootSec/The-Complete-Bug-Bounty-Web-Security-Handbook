@@ -1,0 +1,19 @@
+flowchart TD
+    A[Windows Host] --> B[Hyper-V VMBus]
+    B --> C[WSL2 Utility VM]
+    C --> D[Linux Kernel Microsoft LTS]
+    D --> E[init PID 1]
+    E --> F[User Namespace: Bash Zsh]
+    E --> G[Plan9 9P Server]
+    G --> H[mnt c Windows C]
+    G --> I[mnt d Windows D]
+    C -.-> J[wsl$ Distro SMB]
+    J --> K[Windows Explorer VS Code PowerShell]
+    subgraph Networking
+    L[NAT Mode] --> M[Host localhost forwarding]
+    N[Mirrored Mode] --> O[Shared Host IP VPN DNS]
+    end
+    C -.-> L
+    C -.-> N
+    style C fill:#f96,stroke:#333
+    style D fill:#69f,stroke:#333

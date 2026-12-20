@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant User
+    participant Browser
+    participant Server
+    participant Redis
+    User->>Browser: Navigate to login page
+    Browser->>Server: GET /login
+    Server->>Browser: Set-Cookie: sessionId=preAuth123 HttpOnly Secure
+    Note over Browser,Server: Pre-authentication session
+    User->>Browser: Submit credentials
+    Browser->>Server: POST /login username password + Cookie: sessionId=preAuth123
+    Server->>Server: Verify credentials (Argon2id)
+    alt Credentials valid
+        Server->>Redis: DELETE session:preAuth123
+        Server->>Redis: SET session:newAuth456 userId:42 authenticated:true EX 1800
+        Server->>Browser: Set-Cookie: sessionId=newAuth456 HttpOnly Secure SameSite=Lax
+        Note over Server,Browser: Session regenerated - fixation prevented
+        Server->>Browser: 200 OK success true
+    else Credentials invalid
+        Server->>Browser: 401 Unauthorized error Invalid username or password
+    end

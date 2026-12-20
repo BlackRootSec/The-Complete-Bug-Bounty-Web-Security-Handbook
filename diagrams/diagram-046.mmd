@@ -1,0 +1,30 @@
+sequenceDiagram
+    participant R as Researcher
+    participant N as Notebook (Git)
+    participant E as Evidence Store
+    participant M as Manifest + Sign + Timestamp
+    participant T as TSA (RFC 3161)
+    participant P as Program/Triage
+
+    Note over R, P: Discovery Phase
+    R->>N: Write session notes (commit)
+    R->>E: Save raw evidence (HAR, screenshots, logs)
+    R->>M: Run generate-manifest.sh
+    M->>T: Submit timestamp query (TSQ)
+    T-->>M: Return timestamp token (TSR)
+    M->>N: Commit manifest.sha256, .asc, .tsr
+
+    Note over R, P: PoC Development
+    R->>N: Document hypothesis & test plan
+    R->>E: Save PoC script (poc/)
+    R->>E: Run PoC -> save output (poc-output/)
+    R->>M: Regenerate manifest (includes new files)
+    M->>T: Timestamp updated manifest
+    M->>N: Commit updated manifest
+
+    Note over R, P: Reporting
+    R->>N: Draft finding in findings.yaml
+    R->>N: Generate report.md via template
+    R->>P: Submit report + evidence package
+    P->>R: Acknowledgment (receipt)
+    R->>N: Log receipt in notebook

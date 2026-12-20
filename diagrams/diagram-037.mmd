@@ -1,0 +1,42 @@
+flowchart TD
+    A[Program Policy Page] --> B{Scope Parser}
+    B --> C[Explicit Inclusions]
+    B --> D[Wildcards/CIDRs]
+    B --> E[Mobile Apps]
+    B --> F[APIs]
+    B --> G[Explicit Exclusions]
+    
+    C --> H[Target Enumeration Engine]
+    D --> H
+    E --> H
+    F --> H
+    G --> I[Exclusion Filter]
+    
+    H --> I
+    I --> J[Validated Target List]
+    
+    J --> K{RoE Validator}
+    K --> L[Rate Limit Config]
+    K --> M[Prohibited Techniques]
+    K --> N[Data Handling Rules]
+    K --> O[Attribution Config]
+    K --> P[Testing Windows]
+    
+    L --> Q[Compliant Test Plan]
+    M --> Q
+    N --> Q
+    O --> Q
+    P --> Q
+    
+    Q --> R[Scope Decision Log]
+    R --> S[Testing Execution]
+    S --> T[Evidence Collection]
+    T --> U[Report Drafting]
+    U --> V[Scope Compliance Attestation]
+    
+    style A fill:#69f,stroke:#333
+    style B fill:#f96,stroke:#333
+    style I fill:#f66,stroke:#333
+    style K fill:#f96,stroke:#333
+    style Q fill:#9f9,stroke:#333
+    style V fill:#6f6,stroke:#333

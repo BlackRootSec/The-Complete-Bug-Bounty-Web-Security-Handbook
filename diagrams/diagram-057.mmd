@@ -1,0 +1,36 @@
+flowchart TD
+    subgraph ClientLayer
+    A[Login Form] --> B[Session Cookie Storage]
+    B --> C[Cookie: session_id=xyz; Secure; HttpOnly; SameSite=Lax]
+    C --> D[Automatic Inclusion on Requests]
+    end
+    subgraph ApplicationLayer
+    E[api v1 login] --> F[Validate Credentials]
+    F --> G[Generate Cryptographic Session Token]
+    G --> H[Session Store: Create Record]
+    H --> I[Set-Cookie Response]
+    I --> J[Protected Endpoints: dashboard api]
+    J --> K[Session Middleware: Validate Token]
+    K --> L[Session Store: Lookup Refresh TTL]
+    end
+    subgraph SessionStoreLayer
+    M[(Redis Database)]
+    H --> M
+    L --> M
+    N[TTL Management: Idle Absolute] --> M
+    O[Invalidation: Logout Revoke] --> M
+    end
+    subgraph InfrastructureLayer
+    P[TLS Termination]
+    Q[Load Balancer: Sticky Sessions Token Forwarding]
+    R[WAF: Cookie Attribute Validation]
+    end
+    D --> P
+    P --> Q
+    Q --> E
+    Q --> J
+    R -.-> C
+    style A fill:#e1f5fe,stroke:#01579b
+    style M fill:#e8f5e9,stroke:#1b5e20
+    style P fill:#fff3e0,stroke:#e65100
+    style R fill:#f3e5f5,stroke:#4a148c

@@ -1,0 +1,33 @@
+flowchart TD
+    A[Researcher Registration] --> B[Identity Verification KYC]
+    B --> C[Platform Profile: Skills, Signal, Hall of Fame]
+    C --> D{Program Discovery}
+    D -->|Public| E[Browse / Search Programs]
+    D -->|Private| F[Invitation / Application]
+    E --> G[Read Policy: Scope, Rewards, RoE]
+    F --> G
+    G --> H[Enroll / Accept Invitation]
+    H --> I[Reconnaissance: Asset Mapping]
+    I --> J[Vulnerability Research]
+    J --> K{Found Valid Issue?}
+    K -->|No| J
+    K -->|Yes| L[Local Reproduction & Evidence]
+    L --> M[Draft Report: Title, Severity, Steps, Impact, PoC]
+    M --> N[Submit via Platform]
+    N --> O[Platform Triage]
+    O -->|Invalid / Out of Scope| P[Closed: Not Applicable]
+    O -->|Duplicate| Q[Closed: Duplicate]
+    O -->|Needs Info| R[Request Clarification] --> M
+    O -->|Valid| S[Program Owner Review]
+    S -->|Confirmed| T[Fix Development]
+    T --> U[Retest Request]
+    U --> V[Researcher Retest]
+    V -->|Fixed| W[Bounty Awarded]
+    V -->|Not Fixed| T
+    W --> X[Coordinated Disclosure Timeline]
+    X --> Y[Public Disclosure / Write-up]
+
+    style A fill:#69f,stroke:#333
+    style N fill:#f96,stroke:#333
+    style W fill:#9f9,stroke:#333
+    style Y fill:#ff9,stroke:#333

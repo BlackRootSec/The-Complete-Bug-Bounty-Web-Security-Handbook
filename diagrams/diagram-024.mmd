@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant User as User / App
+    participant UAC as UAC Service
+    participant SRM as Security Reference Monitor
+    participant Obj as NTFS File Object
+
+    User->>SRM: CreateFile(Read/Write)
+    SRM->>SRM: Check Process Integrity Level
+    alt IL < High AND Operation == Admin
+        SRM->>UAC: Request Elevation
+        UAC-->>User: Show Prompt (Yes/No)
+        User->>UAC: Click 'Yes'
+        UAC-->>SRM: Grant High Integrity Token
+    end
+    SRM->>Obj: Inspect DACL
+    alt Access Permitted
+        SRM-->>User: Return Handle (Success)
+    else Access Denied
+        SRM-->>User: Access Denied (Error 5)
+    end

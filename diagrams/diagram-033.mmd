@@ -1,0 +1,25 @@
+flowchart TD
+    subgraph BrowserProcess
+    A[Browser UI] --> B[Network Service]
+    B --> C[Cookie Store]
+    B --> D[Cache Storage]
+    B --> E[Certificate Verifier]
+    end
+    subgraph RendererProcess
+    F[DevTools Frontend] --> G[CDP Remote Debugging Protocol]
+    G --> H[JS Engine V8 SpiderMonkey]
+    H --> I[DOM Layout Engine]
+    I --> J[Storage APIs]
+    J --> K[localStorage sessionStorage]
+    J --> L[IndexedDB]
+    J --> M[Cache API]
+    J --> N[Service Worker]
+    end
+    F -.->|Attaches| G
+    B -.->|HTTP2 TLS| O[Internet Target App]
+    F -.->|Inspects| H
+    F -.->|Inspects| I
+    F -.->|Inspects| J
+    F -.->|Reads| C
+    F -.->|Reads| D
+    F -.->|Reads| E

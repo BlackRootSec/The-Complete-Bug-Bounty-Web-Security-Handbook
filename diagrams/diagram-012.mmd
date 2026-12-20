@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph Client["Client"]
+        A[GET /products — retrieve list]
+        B[POST /orders — create order]
+        C[PUT /orders/123 — replace order]
+        D[DELETE /orders/123 — cancel order]
+        E[HEAD /products — check headers only]
+    end
+    subgraph Server["Server"]
+        F[200 OK + body]
+        G[201 Created + Location]
+        H[200 OK + updated body]
+        I[204 No Content]
+        J[200 OK + headers only]
+    end
+    A --> F
+    B --> G
+    C --> H
+    D --> I
+    E --> J
+    style Client fill:#9cf,stroke:#333
+    style Server fill:#9c6,stroke:#333

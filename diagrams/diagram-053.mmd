@@ -1,0 +1,44 @@
+flowchart TD
+    subgraph "Error Pages by Technology"
+        Dir1[nginx/ Error Documents]
+        Dir2[Apache/ Error Documents]
+        Dir3[IIS/ Error Documents]
+        Dir4[Django/ custom error views]
+        Dir5[Spring Boot/ Error Controller]
+        Dir6[Express/ custom error handler]
+        Dir7[PHP/ custom error pages]
+    end
+
+    subgraph "Configuration Baselines"
+        Err1[nginx error_document configuration]
+        Err2[Apache ErrorDocument configuration]
+        Err3[IIS customErrors configuration]
+        Err4[django.views.defaults error views]
+        Err5[spring MVC error handling]
+        Err6[express error middleware]
+        Err7[php custom error handling]
+    end
+
+    Dir1 --> Err1
+    Dir2 --> Err2
+    Dir3 --> Err3
+    Dir4 --> Err4
+    Dir5 --> Err5
+    Dir6 --> Err6
+    Dir7 --> Err7
+
+    style Dir1 fill:#d4edda,stroke:#155724,stroke-width:2px
+    style Dir2 fill:#d4edda,stroke:#155724,stroke-width:2px
+    style Dir3 fill:#d4edda,stroke:#155724,stroke-width:2px
+    style Dir4 fill:#d4edda,stroke:#155724,stroke-width:2px
+    style Dir5 fill:#d4edda,stroke:#155724,stroke-width:2px
+    style Dir6 fill:#d4edda,stroke:#155724,stroke-width:2px
+    style Dir7 fill:#d4edda,stroke:#155724,stroke-width:2px
+
+    style Err1 fill:#cfe2f3,stroke:#2c3e50,stroke-width:2px
+    style Err2 fill:#cfe2f3,stroke:#2c3e50,stroke-width:2px
+    style Err3 fill:#cfe2f3,stroke:#2c3e50,stroke-width:2px
+    style Err4 fill:#cfe2f3,stroke:#2c3e50,stroke-width:2px
+    style Err5 fill:#cfe2f3,stroke:#2c3e50,stroke-width:2px
+    style Err6 fill:#cfe2f3,stroke:#2c3e50,stroke-width:2px
+    style Err7 fill:#cfe2f3,stroke:#2c3e50,stroke-width:2px

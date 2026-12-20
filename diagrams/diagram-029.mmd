@@ -1,0 +1,23 @@
+flowchart TD
+    subgraph "Host OS (Windows/Linux)"
+    A[Hypervisor] --> B[Virtual Switch Manager]
+    B --> C[NAT Switch]
+    B --> D[Bridged Switch]
+    B --> E[Host-Only Switch]
+    B --> F[Internal Switch]
+    end
+
+    subgraph "Guest VMs"
+    G[Kali Linux] -->|eth0| C
+    H[Windows 11] -->|eth0| D
+    I[Ubuntu Server] -->|eth0| E
+    J[Metasploitable] -->|eth0| F
+    end
+
+    C --> K[Host Internet / LAN via NAT]
+    D --> L[Physical LAN / Direct IP]
+    E --> M[Host-Only: Guest <-> Host only]
+    F --> N[Internal: Guest <-> Guest only]
+
+    style A fill:#69f,stroke:#333
+    style B fill:#f96,stroke:#333

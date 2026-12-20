@@ -1,0 +1,20 @@
+flowchart TB
+    subgraph Presentation[""Presentation Tier (Client)""]
+        A[Browser / Mobile App]
+    end
+    subgraph Application[""Application Tier (Server)""]
+        B[Web Server: Apache / Nginx / IIS]
+        C[Application Code: Python / Node / Java / C#]
+    end
+    subgraph Data["Data Tier"]
+        D["(Relational DB: PostgreSQL / MySQL / SQL Server)"]
+        E["(File Storage / Object Store)"]
+    end
+    A -->|HTTPS request| B
+    B -->|Forward to app| C
+    C -->|SQL query / parameterized| D
+    C -->|Read / write files| E
+    D -->|Result set| C
+    E -->|File contents| C
+    C -->|HTTP response| B
+    B -->|HTTP response| A

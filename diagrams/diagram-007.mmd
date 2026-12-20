@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant C as Client (resolver)
+    participant R as Recursive Resolver
+    participant Root as Root Name Server
+    participant TLD as TLD Name Server
+    participant Auth as Authoritative Name Server
+
+    C->>R: Query: "What is the IP of example.com?"
+    R->>Root: Query for example.com
+    Root-->>R: Referral to TLD server for .com
+    R->>TLD: Query for example.com
+    TLD-->>R: Referral to authoritative server for example.com
+    R->>Auth: Query for example.com
+    Auth-->>R: Answer: 93.184.216.34 (A record)
+    R-->>C: Answer: 93.184.216.34

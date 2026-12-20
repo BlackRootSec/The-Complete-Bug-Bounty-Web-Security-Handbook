@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant User
+    participant Browser
+    participant Server
+    participant TOTPApp
+    User->>Browser: POST /login username password
+    Browser->>Server: Validate primary credentials
+    alt Primary auth successful
+        Server->>Browser: 200 OK mfaRequired true mfaToken temp_mfa_123
+        Note over Server,Browser: MFA challenge issued
+        User->>TOTPApp: View current TOTP code
+        TOTPApp->>User: Display 6-digit code 847291
+        User->>Browser: POST /mfa/verify code 847291 mfaToken temp_mfa_123
+        Browser->>Server: Validate TOTP against secret
+        alt TOTP valid
+            Server->>Redis: SET session:auth789 userId:42 mfaVerified:true EX 1800
+            Server->>Browser: Set-Cookie: sessionId=auth789 HttpOnly Secure SameSite=Strict
+            Server->>Browser: 200 OK success true redirect /dashboard
+        else TOTP invalid
+            Server->>Browser: 401 Unauthorized error Invalid MFA code
+        end
+    else Primary auth failed
+        Server->>Browser: 401 Unauthorized error Invalid username or password
+    end

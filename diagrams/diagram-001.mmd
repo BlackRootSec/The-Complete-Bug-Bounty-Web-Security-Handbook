@@ -1,0 +1,11 @@
+flowchart TD
+    A[Code introduced<br/>vulnerability created] --> B[Discovery<br/>internal testing or researcher]
+    B --> C[Disclosure<br/>reported to vendor via bug bounty]
+    C --> D[Remediation<br/>fix developed and deployed]
+    D --> E[Verification<br/>fix confirmed effective]
+    E --> F[Public disclosure<br/>details published after fix]
+    B --> G[Defensive control<br/>prevents introduction]
+    D --> H[Defensive control<br/>verification testing]
+    style A fill:#f96,stroke:#333
+    style C fill:#9cf,stroke:#333
+    style D fill:#9c6,stroke:#333

@@ -1,0 +1,18 @@
+flowchart LR
+    subgraph Authorized["Authorized Testing Boundary"]
+        A[In-scope asset per program rules]
+        B[Permitted techniques per rules of engagement]
+        C[Private report to vendor]
+        D[Lab environment you own or control]
+    end
+    subgraph Prohibited["Prohibited Activity"]
+        E[Out-of-scope assets]
+        F[Denial of service testing]
+        G[Data exfiltration]
+        H[Public pre-fix disclosure]
+    end
+    Authorized -->|Allowed| C
+    Authorized -->|Allowed| D
+    Prohibited -.->|Never| C
+    style Authorized fill:#9c6,stroke:#333
+    style Prohibited fill:#f96,stroke:#333

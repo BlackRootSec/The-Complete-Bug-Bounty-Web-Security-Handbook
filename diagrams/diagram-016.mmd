@@ -1,0 +1,11 @@
+flowchart TD
+    A[Client Browser] -->|1. DNS resolve hostname| B[DNS Resolver]
+    B -->|2. Return IP address| A
+    A -->|3. TCP connect to port 80/443| C[Web Server]
+    C -->|4. Accept HTTP request| D[Virtual Host / Routing]
+    D -->|5. Serve static file OR hand to app| E[Application Server]
+    E -->|6. Query database| F["(Database)"]
+    F -->|7. Return result set| E
+    E -->|8. Build HTTP response| C
+    C -->|9. Send response to client| A
+    A -->|10. Render page / process JSON| A

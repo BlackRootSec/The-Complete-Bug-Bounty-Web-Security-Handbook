@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant User as User / Shell
+    participant Kernel as Linux Kernel
+    participant Inode as File Inode & Metadata
+    participant Disk as Storage Block
+
+    User->>Kernel: open("/etc/shadow", O_RDONLY)
+    Kernel->>Kernel: Inspect Process UID/GID vs Inode Owner/Group
+    alt Process UID == Owner OR Root
+        Kernel->>Inode: Read permission granted
+        Inode->>Disk: Fetch data blocks
+        Disk-->>Kernel: Return data
+        Kernel-->>User: File descriptor returned (Success)
+    else Permission Mismatch / Denied
+        Kernel-->>User: Permission denied (EACCES)
+    end

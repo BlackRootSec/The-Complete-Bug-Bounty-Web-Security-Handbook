@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph Legal["What the Law Permits"]
+        A[Authorized access only]
+        B[No unauthorized intrusion]
+    end
+    subgraph Owner[""Owner Authorization (Written)""]
+        C[Defined asset scope]
+        D[Permitted techniques]
+        E[Reporting channel]
+    end
+    subgraph Researcher["Researcher Capability"]
+        F[Technical skill to test]
+        G[Tools to assess]
+    end
+    A --> H[Ethical Security Research]
+    C --> H
+    F --> H
+    style Legal fill:#9c6,stroke:#333
+    style Owner fill:#9c6,stroke:#333
+    style Researcher fill:#9c6,stroke:#333

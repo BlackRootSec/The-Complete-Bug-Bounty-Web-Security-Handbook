@@ -1,0 +1,33 @@
+flowchart TD
+    subgraph "Bug Bounty Ecosystem"
+    A[Organization / Program Owner] -->|Defines scope, rewards, policy| B[Platform]
+    B -->|Hosts program, mediates| C[Researcher]
+    C -->|Submits report| B
+    B -->|Triages, validates| D[Program Security Team]
+    D -->|Confirms, fixes| B
+    B -->|Pays bounty| C
+    D -->|Coordinates disclosure| E[Public / Limited Disclosure]
+    end
+
+    subgraph "Platform Layer"
+    B1[HackerOne]
+    B2[Bugcrowd]
+    B3[Intigriti]
+    B4[YesWeHack]
+    B5[Open Bug Bounty]
+    B6[Self-Hosted / Custom]
+    end
+
+    subgraph "Researcher Workflow"
+    C1[Recon & Enumeration] --> C2[Vulnerability Discovery]
+    C2 --> C3[Local Reproduction]
+    C3 --> C4[Report Drafting]
+    C4 --> C5[Platform Submission]
+    C5 --> C6[Triage Interaction]
+    C6 --> C7[Retest after Fix]
+    C7 --> C8[Payout & Disclosure]
+    end
+
+    style A fill:#69f,stroke:#333
+    style B fill:#f96,stroke:#333
+    style C fill:#9f9,stroke:#333

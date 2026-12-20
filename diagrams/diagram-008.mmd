@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant C as Client (browser)
+    participant S as Server (web server)
+
+    C->>S: ClientHello (TLS version, cipher suites, random)
+    S->>C: ServerHello (chosen version, cipher, random)
+    S->>C: Certificate (server cert + CA chain)
+    S->>C: ServerHelloDone
+    Note over C,S: Client verifies certificate against trusted CAs
+    C->>S: Key exchange + Finished (encrypted)
+    S->>C: Finished (encrypted)
+    C->>S: Application data (HTTP over TLS)

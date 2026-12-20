@@ -1,0 +1,16 @@
+flowchart LR
+    subgraph OriginA["Origin A"]
+    A[Page from example.com]
+    B[Script from example.com]
+    C[Cookie: session=abc example.com]
+    end
+    subgraph OriginB["Origin B"]
+    D[Page from evil.com]
+    E[Script from evil.com]
+    end
+    A -->|allowed| C
+    B -->|allowed| C
+    D -.->|read blocked| C
+    E -.->|read blocked| C
+    style OriginA fill:#9c6,stroke:#333
+    style OriginB fill:#f96,stroke:#333

@@ -1,0 +1,19 @@
+flowchart TD
+    subgraph "HTTP/1.1 Request Anatomy (Figure 20.1)"
+    A[Request Line] --> B[Method]
+    A --> C[Request Target]
+    A --> D[HTTP Version]
+    E[Header Fields] --> F[Host]
+    E --> G[User-Agent]
+    E --> H[Accept]
+    E --> I[Content-Type]
+    E --> J[Content-Length / Transfer-Encoding]
+    E --> K[Custom Headers]
+    L[Empty Line CRLF]
+    M[Message Body] --> N[Payload Data]
+    end
+
+    style A fill:#69f,stroke:#333
+    style E fill:#f96,stroke:#333
+    style L fill:#9f6,stroke:#333
+    style M fill:#f69,stroke:#333

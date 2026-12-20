@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant User as Analyst (Windows Terminal)
+    participant Host as Windows Host (vmwp.exe / WSL Host)
+    participant VMBus as VMBus Channel
+    participant VM as WSL2 Utility VM
+    participant Kernel as Linux Kernel
+    participant Init as /init (PID 1)
+    participant Plan9 as 9P Filesystem Server
+    participant Interop as WSL Interop Server
+
+    User->>Host: wsl -d kali "ls /mnt/c/Tools"
+    Host->>VMBus: Start VM (if stopped)
+    VMBus->>VM: Boot Linux Kernel
+    Kernel->>Init: Start /init
+    Init->>Plan9: Mount /mnt/c (virtio-9p)
+    Init->>Kernel: Register binfmt_misc WSL_INTEROP
+    User->>VM: Execute command
+    Kernel->>Plan9: Read /mnt/c/Tools
+    Plan9->>VMBus: 9P Request (READDIR)
+    VMBus->>Host: Forward to NTFS
+    Host-->>VMBus: Directory entries
+    VMBus-->>Plan9: 9P Response
+    Plan9-->>Kernel: Directory data
+    Kernel-->>User: Output via pty

@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant User as Analyst / Script
+    participant Engine as PowerShell Engine
+    participant AMSI as AMSI (amsi.dll)
+    participant Log as ETW / Event Log
+
+    User->>Engine: Submit Code (Invoke-Expression / Script)
+    Engine->>Engine: Parse & Compile to AST
+    alt Script Block Logging Enabled
+        Engine->>Log: Log Event 4104 (Full De-obfuscated Script Block)
+    end
+    Engine->>AMSI: AmsiScanBuffer(Content)
+    alt Malicious Content Detected
+        AMSI-->>Engine: BLOCK (Result: Malware)
+        Engine-->>User: Error: Script blocked by AMSI
+    else Clean
+        AMSI-->>Engine: ALLOW
+        Engine->>Engine: Execute (JIT Compile / Interpret)
+    end

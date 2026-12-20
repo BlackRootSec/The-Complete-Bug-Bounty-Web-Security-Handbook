@@ -1,0 +1,35 @@
+flowchart TD
+    START([New Target Identified]) --> PARSE{Parse Scope Policy}
+    PARSE --> EXPLICIT[Explicit Inclusion Match?]
+    EXPLICIT -->|Yes| WILDCARD{Wildcard/CIDR Match?}
+    EXPLICIT -->|No| EXCLUDED[EXCLUDED: Not in Scope]
+    WILDCARD -->|Yes| EXCLUSION{Explicit Exclusion Match?}
+    WILDCARD -->|No| EXCLUDED
+    EXCLUSION -->|Yes| EXCLUDED
+    EXCLUSION -->|No| ROE{RoE Compliant?}
+    ROE -->|Rate Limit OK| TECHNIQUE{Technique Allowed?}
+    ROE -->|Rate Limit Exceeded| THROTTLE[Throttle / Wait]
+    THROTTLE --> ROE
+    TECHNIQUE -->|Yes| DATA{Data Handling OK?}
+    TECHNIQUE -->|No| PROHIBITED[PROHIBITED: Technique Violation]
+    DATA -->|Yes| ATTRIBUTION{Attribution Valid?}
+    DATA -->|No| DATA_VIOLATION[VIOLATION: Data Handling]
+    ATTRIBUTION -->|Yes| WINDOW{In Testing Window?}
+    ATTRIBUTION -->|No| ATTR_VIOLATION[VIOLATION: Attribution]
+    WINDOW -->|Yes| LOG[Log Decision: PROCEED]
+    WINDOW -->|No| WINDOW_VIOLATION[VIOLATION: Time Window]
+    LOG --> TEST[Execute Test]
+    TEST --> EVIDENCE[Collect Minimal Evidence]
+    EVIDENCE --> REPORT[Draft Report]
+    REPORT --> ATTEST[Scope Compliance Attestation]
+    ATTEST --> SUBMIT[Submit via Platform]
+    
+    style EXCLUDED fill:#f66,stroke:#333
+    style PROHIBITED fill:#f66,stroke:#333
+    style DATA_VIOLATION fill:#f66,stroke:#333
+    style ATTR_VIOLATION fill:#f66,stroke:#333
+    style WINDOW_VIOLATION fill:#f66,stroke:#333
+    style THROTTLE fill:#ff9,stroke:#333
+    style LOG fill:#9f9,stroke:#333
+    style TEST fill:#9f9,stroke:#333
+    style ATTEST fill:#6f6,stroke:#333

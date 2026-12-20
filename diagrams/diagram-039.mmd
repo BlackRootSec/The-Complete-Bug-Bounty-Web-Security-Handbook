@@ -1,0 +1,67 @@
+flowchart TD
+    A[Scope Definition] --> B{Asset Type}
+    B -->|Web App| C[Passive Recon Layer]
+    B -->|API| D[Schema Discovery]
+    B -->|Mobile| E[Static Analysis]
+    B -->|Cloud| F[Infrastructure Enum]
+    
+    C --> G[Katana/gau/hakrawler]
+    C --> H[Wayback/URLScan/CommonCrawl]
+    C --> I[JS File Download]
+    C --> J[Tech Fingerprint]
+    
+    D --> K[OpenAPI/Swagger]
+    D --> L[GraphQL Introspection]
+    D --> M[gRPC Reflection]
+    D --> N[Webhook Registry]
+    
+    E --> O[APK/IPA Download]
+    E --> P[MobSF/jadx/ghidra]
+    E --> Q[Endpoint Extraction]
+    E --> R[Certificate Pinning Check]
+    
+    F --> S[Cloud Asset Enum]
+    F --> T[Serverless Function Enum]
+    F --> U[Container Registry Enum]
+    F --> V[IaC State Analysis]
+    
+    G --> W[URL Corpus]
+    H --> W
+    I --> X[JS Analysis Engine]
+    J --> Y[Tech Stack Profile]
+    K --> Z[Endpoint Catalog]
+    L --> Z
+    M --> Z
+    N --> Z
+    O --> Q
+    P --> Q
+    Q --> Z
+    R --> AA[Mobile Config]
+    S --> AB[Cloud Asset List]
+    T --> AB
+    U --> AB
+    V --> AB
+    
+    W --> AC[Parameter Discovery]
+    X --> AC
+    X --> AD[Source/Sink Mapping]
+    Y --> AE[Tech-Specific Checks]
+    Z --> AF[API Surface Map]
+    AA --> AF
+    AB --> AG[Infra Surface Map]
+    
+    AC --> AH[Unified Attack Surface Catalog]
+    AD --> AH
+    AE --> AH
+    AF --> AH
+    AG --> AH
+    
+    AH --> AI[Prioritization Engine]
+    AI --> AJ[Scored Target List]
+    AJ --> AK[Test Plan Generation]
+    AK --> AL[RoE-Compliant Execution]
+    
+    style A fill:#69f,stroke:#333
+    style AI fill:#f96,stroke:#333
+    style AH fill:#9f9,stroke:#333
+    style AK fill:#6f6,stroke:#333
